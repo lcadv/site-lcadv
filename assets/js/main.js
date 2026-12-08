@@ -1,7 +1,9 @@
-/* Cavalcante Advocacia — Lightweight Progressive JavaScript */
+/* Lucas Cavalcante Advocacia — Lightweight Progressive JavaScript */
 
 (function () {
   'use strict';
+
+  var WHATSAPP_NUMBER = '5583981468626';
 
   // 1. Mobile Navigation Drawer
   var menuBtn = document.getElementById('mobile-menu-toggle');
@@ -29,30 +31,50 @@
     });
   }
 
-  // 2. Blog Category Filter (/blog/index.html)
+  // 2. Area-based Article Filter (Home #blog and /blog/index.html)
   var filterButtons = document.querySelectorAll('[data-filter-category]');
-  var archiveItems = document.querySelectorAll('[data-article-category]');
+  var articleItems = document.querySelectorAll('[data-article-category]');
 
-  if (filterButtons.length > 0 && archiveItems.length > 0) {
+  function applyCategoryFilter(selected) {
+    if (!filterButtons.length || !articleItems.length) return;
+
+    filterButtons.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter-category') === selected;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+
+    articleItems.forEach(function (item) {
+      var itemCat = item.getAttribute('data-article-category');
+      if (itemCat === selected) {
+        item.classList.remove('is-hidden');
+      } else {
+        item.classList.add('is-hidden');
+      }
+    });
+  }
+
+  if (filterButtons.length > 0 && articleItems.length > 0) {
+    var params = new URLSearchParams(window.location.search);
+    var queryCategory = params.get('categoria');
+    var initialButton = filterButtons[0];
+
+    if (queryCategory) {
+      filterButtons.forEach(function (btn) {
+        if (btn.getAttribute('data-filter-category') === queryCategory) {
+          initialButton = btn;
+        }
+      });
+    }
+
+    if (initialButton) {
+      applyCategoryFilter(initialButton.getAttribute('data-filter-category'));
+    }
+
     filterButtons.forEach(function (button) {
       button.addEventListener('click', function () {
         var selected = button.getAttribute('data-filter-category');
-
-        filterButtons.forEach(function (btn) {
-          btn.classList.remove('is-active');
-          btn.setAttribute('aria-pressed', 'false');
-        });
-        button.classList.add('is-active');
-        button.setAttribute('aria-pressed', 'true');
-
-        archiveItems.forEach(function (item) {
-          var itemCat = item.getAttribute('data-article-category');
-          if (selected === 'all' || itemCat === selected) {
-            item.classList.remove('is-hidden');
-          } else {
-            item.classList.add('is-hidden');
-          }
-        });
+        applyCategoryFilter(selected);
       });
     });
   }
@@ -70,51 +92,47 @@
     updateProgress();
   }
 
-  // 4. Institutional Contact Form Handler (/index.html)
+  // 4. WhatsApp Direct Message Composer (/index.html#contato)
   var contactForm = document.getElementById('institutional-contact-form');
   var contactFeedback = document.getElementById('contact-form-feedback');
+  var whatsappDirectLink = document.getElementById('whatsapp-generated-link');
 
   if (contactForm && contactFeedback) {
-    contactForm.addEventListener('submit', async function (event) {
+    contactForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      var submitBtn = contactForm.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando Solicitação...';
-      }
 
       var formData = new FormData(contactForm);
-      var payload = {
-        name: String(formData.get('name') || '').trim(),
-        email: String(formData.get('email') || '').trim(),
-        area: String(formData.get('area') || '').trim(),
-        message: String(formData.get('message') || '').trim()
-      };
+      var name = String(formData.get('name') || '').trim();
+      var area = String(formData.get('area') || '').trim();
+      var message = String(formData.get('message') || '').trim();
 
-      try {
-        var res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        var data = await res.json();
+      var composedText =
+        'Olá, Dr. Lucas Cavalcante. Meu nome é ' +
+        name +
+        '.\nÁrea de interesse: ' +
+        area +
+        '.\nResumo da situação: ' +
+        message;
 
-        contactFeedback.classList.add('is-visible');
-        if (res.ok) {
-          contactFeedback.textContent = data.message || 'Solicitação registrada com sucesso. Nossa equipe retornará em até 1 dia útil.';
-          contactForm.reset();
-        } else {
-          contactFeedback.textContent = data.error || 'Verifique os campos preenchidos e tente novamente.';
-        }
-      } catch (_err) {
-        contactFeedback.classList.add('is-visible');
-        contactFeedback.textContent = 'Não foi possível conectar ao servidor no momento. Entre em contato pelo e-mail adv.lucascavalcante@gmail.com.';
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Enviar Solicitação';
-        }
+      var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(composedText);
+
+      if (whatsappDirectLink) {
+        whatsappDirectLink.setAttribute('href', waUrl);
       }
+
+      contactFeedback.classList.add('is-visible');
+      if (whatsappDirectLink) {
+        whatsappDirectLink.style.display = 'inline-flex';
+      }
+
+      // Navigate current top-level or anchor cleanly via click simulation on real <a> if user prefers direct launch
+      var tempLink = document.createElement('a');
+      tempLink.href = waUrl;
+      tempLink.target = '_blank';
+      tempLink.rel = 'noopener noreferrer';
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
     });
   }
 })();

@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /portal.html
-Disallow: /api/
 
 Sitemap: https://lucascavalcante.adv.br/sitemap.xml

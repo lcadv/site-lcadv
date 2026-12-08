@@ -42,7 +42,6 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
-          portal: path.resolve(__dirname, 'portal.html'),
           blog: path.resolve(__dirname, 'blog/index.html'),
           blog_consumidor: path.resolve(__dirname, 'blog/guia-pratico-direitos-do-consumidor.html'),
           blog_contratos: path.resolve(__dirname, 'blog/como-funciona-analise-de-contratos.html'),
