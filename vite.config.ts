@@ -1,0 +1,66 @@
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import fs from 'fs';
+import path from 'path';
+import {defineConfig} from 'vite';
+
+export default defineConfig(() => {
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+      // Copies src/assets, assets/, robots.txt, and sitemap.xml into dist/
+      {
+        name: 'copy-unbundled-src-assets',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distSrcAssets = path.resolve(distDir, 'src/assets');
+          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, distSrcAssets, {recursive: true, force: true});
+          }
+          const staticAssets = path.resolve(__dirname, 'assets');
+          const distStaticAssets = path.resolve(distDir, 'assets');
+          if (fs.existsSync(distDir) && fs.existsSync(staticAssets)) {
+            fs.cpSync(staticAssets, distStaticAssets, {recursive: true, force: true});
+          }
+          for (const rootFile of ['robots.txt', 'sitemap.xml']) {
+            const srcFile = path.resolve(__dirname, rootFile);
+            const destFile = path.resolve(distDir, rootFile);
+            if (fs.existsSync(distDir) && fs.existsSync(srcFile)) {
+              fs.copyFileSync(srcFile, destFile);
+            }
+          }
+        },
+      },
+    ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          portal: path.resolve(__dirname, 'portal.html'),
+          blog: path.resolve(__dirname, 'blog/index.html'),
+          blog_consumidor: path.resolve(__dirname, 'blog/guia-pratico-direitos-do-consumidor.html'),
+          blog_contratos: path.resolve(__dirname, 'blog/como-funciona-analise-de-contratos.html'),
+          blog_prazos: path.resolve(__dirname, 'blog/prazos-e-documentos-essenciais.html'),
+        },
+      },
+    },
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, '.'),
+      },
+    },
+    server: {
+      // HMR is disabled in AI Studio via DISABLE_HMR env var.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      hmr: process.env.DISABLE_HMR !== 'true',
+      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
+      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+  };
+});

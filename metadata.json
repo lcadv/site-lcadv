@@ -1,0 +1,6 @@
+{
+  "name": "Cavalcante Advocacia — Site Institucional e Blog Jurídico",
+  "description": "Site institucional e blog jurídico de alto padrão de Cavalcante Advocacia com SEO técnico, integração Google Workspace e assistente editorial Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
