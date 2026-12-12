@@ -43,6 +43,9 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           blog: path.resolve(__dirname, 'blog/index.html'),
+          blog_busca_apreensao: path.resolve(__dirname, 'blog/busca-e-apreensao-de-veiculo-financiado.html'),
+          blog_revisional_veiculo: path.resolve(__dirname, 'blog/revisional-juros-financiamento-de-veiculo.html'),
+          blog_suspensao_leilao: path.resolve(__dirname, 'blog/suspensao-leilao-extrajudicial-de-imovel.html'),
           blog_consumidor: path.resolve(__dirname, 'blog/guia-pratico-direitos-do-consumidor.html'),
           blog_contratos: path.resolve(__dirname, 'blog/como-funciona-analise-de-contratos.html'),
           blog_prazos: path.resolve(__dirname, 'blog/prazos-e-documentos-essenciais.html'),
