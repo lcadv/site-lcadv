@@ -1084,6 +1084,23 @@ p:last-child {
   max-width: 70ch;
 }
 
+.article-prose h1 {
+  margin-bottom: 0.75rem;
+}
+
+.article-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0 0 1.75rem 0;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border-strong);
+  text-align: left;
+  hyphens: none;
+}
+
 .article-prose h2 {
   font-size: 1.4375rem;
   margin-top: 2.75rem;
