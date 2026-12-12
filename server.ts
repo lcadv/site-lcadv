@@ -38,12 +38,28 @@ async function startServer() {
 
   if (isProduction) {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, { extensions: ['html'] }));
+    app.get('/blog', (_req, res) => {
+      res.sendFile(path.resolve(distDir, 'blog/index.html'));
+    });
     app.get('/', (_req, res) => {
       res.sendFile(path.resolve(distDir, 'index.html'));
     });
   } else {
     app.use('/assets', express.static(path.resolve(__dirname, 'assets')));
+    app.use((req, _res, next) => {
+      const [pathname, query] = req.url.split('?');
+      const suffix = query ? `?${query}` : '';
+      if (pathname === '/blog' || pathname === '/blog/') {
+        req.url = `/blog/index.html${suffix}`;
+      } else if (pathname.startsWith('/blog/') && !pathname.endsWith('.html')) {
+        const candidate = path.resolve(__dirname, `${pathname.slice(1)}.html`);
+        if (fs.existsSync(candidate)) {
+          req.url = `${pathname}.html${suffix}`;
+        }
+      }
+      next();
+    });
 
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

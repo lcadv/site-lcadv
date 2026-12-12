@@ -1,9 +1,67 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/busca-e-apreensao-de-veiculo-financiado",
+      "destination": "/blog/busca-e-apreensao-de-veiculo-financiado",
+      "permanent": true
+    },
+    {
+      "source": "/revisional-juros-financiamento-de-veiculo",
+      "destination": "/blog/revisional-juros-financiamento-de-veiculo",
+      "permanent": true
+    },
+    {
+      "source": "/suspensao-leilao-extrajudicial-de-imovel",
+      "destination": "/blog/suspensao-leilao-extrajudicial-de-imovel",
+      "permanent": true
+    },
+    {
+      "source": "/meu-voo-foi-cancelado-ou-atrasado-o-que-fazer",
+      "destination": "/blog/meu-voo-foi-cancelado-ou-atrasado-o-que-fazer",
+      "permanent": true
+    },
+    {
+      "source": "/cancelamento-de-voo-direitos-e-indenizacao",
+      "destination": "/blog/cancelamento-de-voo-direitos-e-indenizacao",
+      "permanent": true
+    },
+    {
+      "source": "/atraso-de-voo-superior-a-4-horas-indenizacao",
+      "destination": "/blog/atraso-de-voo-superior-a-4-horas-indenizacao",
+      "permanent": true
+    },
+    {
+      "source": "/extravio-de-bagagem-parcial-e-total",
+      "destination": "/blog/extravio-de-bagagem-parcial-e-total",
+      "permanent": true
+    },
+    {
+      "source": "/voo-nacional-e-internacional-direitos-e-prazos",
+      "destination": "/blog/voo-nacional-e-internacional-direitos-e-prazos",
+      "permanent": true
+    },
+    {
+      "source": "/guia-pratico-direitos-do-consumidor",
+      "destination": "/blog/guia-pratico-direitos-do-consumidor",
+      "permanent": true
+    },
+    {
+      "source": "/como-funciona-analise-de-contratos",
+      "destination": "/blog/como-funciona-analise-de-contratos",
+      "permanent": true
+    },
+    {
+      "source": "/prazos-e-documentos-essenciais",
+      "destination": "/blog/prazos-e-documentos-essenciais",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
