@@ -60,6 +60,31 @@
       "source": "/prazos-e-documentos-essenciais",
       "destination": "/blog/prazos-e-documentos-essenciais",
       "permanent": true
+    },
+    {
+      "source": "/transacao-tributaria-como-reduzir-dividas-da-empresa",
+      "destination": "/blog/transacao-tributaria-como-reduzir-dividas-da-empresa",
+      "permanent": true
+    },
+    {
+      "source": "/parcelamento-tributario-ou-transacao-qual-escolher",
+      "destination": "/blog/parcelamento-tributario-ou-transacao-qual-escolher",
+      "permanent": true
+    },
+    {
+      "source": "/execucao-fiscal-como-defender-o-patrimonio-da-empresa",
+      "destination": "/blog/execucao-fiscal-como-defender-o-patrimonio-da-empresa",
+      "permanent": true
+    },
+    {
+      "source": "/prescricao-tributaria-e-nulidade-de-divida-ativa",
+      "destination": "/blog/prescricao-tributaria-e-nulidade-de-divida-ativa",
+      "permanent": true
+    },
+    {
+      "source": "/regularizacao-fiscal-e-certidao-negativa-cnd-para-empresas",
+      "destination": "/blog/regularizacao-fiscal-e-certidao-negativa-cnd-para-empresas",
+      "permanent": true
     }
   ],
   "headers": [

@@ -135,4 +135,19 @@
       document.body.removeChild(tempLink);
     });
   }
+
+  // 5. Floating WhatsApp Button (Appear only after scrolling down a bit)
+  var whatsappFloat = document.querySelector('.whatsapp-float');
+  if (whatsappFloat) {
+    var updateWhatsappVisibility = function () {
+      var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      if (scrollTop > 180) {
+        whatsappFloat.classList.add('is-visible');
+      } else {
+        whatsappFloat.classList.remove('is-visible');
+      }
+    };
+    window.addEventListener('scroll', updateWhatsappVisibility, { passive: true });
+    updateWhatsappVisibility();
+  }
 })();
