@@ -2304,3 +2304,43 @@ p:last-child {
   color: #FFFFFF;
 }
 
+/* Official Sign in with Google Button (Sharp Editorial Geometry) */
+.gsi-material-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  color: #1A1A1A;
+  border: 1px solid #000000;
+  padding: 0 1.25rem;
+  height: 44px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #F5F5F5;
+}
+
+.gsi-material-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gsi-material-button-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+

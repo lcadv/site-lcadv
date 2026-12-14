@@ -42,6 +42,7 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          automacao: path.resolve(__dirname, 'automacao.html'),
           politica_privacidade: path.resolve(__dirname, 'politica-de-privacidade.html'),
           blog: path.resolve(__dirname, 'blog/index.html'),
           blog_busca_apreensao: path.resolve(__dirname, 'blog/busca-e-apreensao-de-veiculo-financiado.html'),
