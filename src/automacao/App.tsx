@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
-import { getAccessToken, googleSignIn, initAuth, logout } from './firebaseAuth';
+import {
+  FIREBASE_PROJECT_ID,
+  formatFirebaseAuthError,
+  getAccessToken,
+  googleSignIn,
+  initAuth,
+  logout,
+} from './firebaseAuth';
 
 interface MatchedTopic {
   title: string;
@@ -77,8 +84,13 @@ export default function App() {
   const [includeProcessed, setIncludeProcessed] = useState(false);
   const [autoDailyEnabled, setAutoDailyEnabled] = useState(false);
   const [notice, setNotice] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const [unauthorizedDomainHost, setUnauthorizedDomainHost] = useState<string | null>(null);
+  const [apiAvailable, setApiAvailable] = useState<boolean | null>(null);
 
-  const authFetch = async (url: string, options: RequestInit = {}) => {
+  const authFetch = async <T = Record<string, unknown>>(
+    url: string,
+    options: RequestInit = {}
+  ): Promise<T> => {
     const token = getAccessToken();
     if (!token) {
       setNeedsAuth(true);
@@ -90,19 +102,29 @@ export default function App() {
       headers.set('Content-Type', 'application/json');
     }
     const res = await fetch(url, { ...options, headers });
-    const data = await res.json();
+    const rawBody = await res.text();
+    let data: Record<string, unknown> = {};
+    try {
+      data = rawBody ? (JSON.parse(rawBody) as Record<string, unknown>) : {};
+    } catch {
+      throw new Error(
+        'O servidor de automação não respondeu neste domínio. Acesse /automacao pelo endereço do aplicativo publicado (Node.js).'
+      );
+    }
     if (!res.ok) {
       if (res.status === 401) {
         setNeedsAuth(true);
       }
-      throw new Error(data.error || 'Erro ao comunicar com o servidor.');
+      throw new Error(
+        typeof data.error === 'string' ? data.error : 'Erro ao comunicar com o servidor.'
+      );
     }
-    return data;
+    return data as unknown as T;
   };
 
   const loadStatus = async () => {
     try {
-      const data = (await authFetch('/api/editorial/status')) as EditorialStatusResponse;
+      const data = await authFetch<EditorialStatusResponse>('/api/editorial/status');
       setStatus(data);
     } catch (err) {
       setNotice({
@@ -113,10 +135,22 @@ export default function App() {
   };
 
   useEffect(() => {
+    fetch('/api/editorial/runtime-check')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { apiOnline?: boolean } | null) => {
+        setApiAvailable(Boolean(data?.apiOnline));
+      })
+      .catch(() => {
+        setApiAvailable(false);
+      });
+  }, []);
+
+  useEffect(() => {
     const unsub = initAuth(
       (loggedUser) => {
         setUser(loggedUser);
         setNeedsAuth(false);
+        setUnauthorizedDomainHost(null);
         void loadStatus();
       },
       () => {
@@ -138,6 +172,7 @@ export default function App() {
   const handleLogin = async () => {
     setIsLoggingIn(true);
     setNotice(null);
+    setUnauthorizedDomainHost(null);
     try {
       const res = await googleSignIn();
       if (res) {
@@ -146,9 +181,13 @@ export default function App() {
         await loadStatus();
       }
     } catch (err) {
+      const formatted = formatFirebaseAuthError(err);
+      if (formatted.isUnauthorizedDomain && typeof window !== 'undefined') {
+        setUnauthorizedDomainHost(window.location.hostname);
+      }
       setNotice({
         type: 'err',
-        text: err instanceof Error ? err.message : 'Falha na autenticação Google.',
+        text: formatted.message,
       });
     } finally {
       setIsLoggingIn(false);
@@ -393,6 +432,15 @@ export default function App() {
               <strong>Lawletter</strong> e <strong>The News</strong>, gerar novos artigos no padrão
               do blog e enviar os links automaticamente para o Telegram.
             </p>
+            {apiAvailable === false && (
+              <div className="article-callout mt-1" style={{ borderLeftColor: '#000000' }}>
+                <p>
+                  <strong>Hospedagem estática detectada neste endereço:</strong> o painel de
+                  automação, o recebimento do Telegram e o endpoint do Gmail funcionam apenas no
+                  servidor Node.js do aplicativo (URL pública do app), não na hospedagem estática.
+                </p>
+              </div>
+            )}
             {notice && (
               <div
                 className="article-callout mt-1"
@@ -401,6 +449,31 @@ export default function App() {
                 }}
               >
                 <p>{notice.text}</p>
+                {unauthorizedDomainHost && (
+                  <div className="mt-1">
+                    <p>
+                      <strong>Como resolver em 30 segundos:</strong>
+                    </p>
+                    <ul>
+                      <li>
+                        <strong>Opção 1 (sem configurar nada):</strong> acesse <code>/automacao</code>{' '}
+                        pela URL do servidor do aplicativo (<code>...us-east5.run.app/automacao</code>),
+                        que já está autorizada.
+                      </li>
+                      <li>
+                        <strong>Opção 2 (domínio próprio):</strong> abra{' '}
+                        <a
+                          href={`https://console.firebase.google.com/project/${FIREBASE_PROJECT_ID}/authentication/settings`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <strong>Firebase Authentication · Domínios Autorizados</strong>
+                        </a>{' '}
+                        e adicione <code>{unauthorizedDomainHost}</code>.
+                      </li>
+                    </ul>
+                  </div>
+                )}
               </div>
             )}
             <div className="mt-2">

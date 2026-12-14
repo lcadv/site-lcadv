@@ -56,6 +56,62 @@ export function getAccessToken(): string | null {
   return cachedAccessToken;
 }
 
+export const FIREBASE_PROJECT_ID = firebaseConfig.projectId;
+
+export interface FormattedAuthError {
+  code: string;
+  message: string;
+  isUnauthorizedDomain: boolean;
+}
+
+export function formatFirebaseAuthError(err: unknown): FormattedAuthError {
+  const rawCode =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code || '')
+      : '';
+  const rawMsg = err instanceof Error ? err.message : String(err || '');
+  const combined = `${rawCode} ${rawMsg}`;
+
+  if (combined.includes('auth/unauthorized-domain')) {
+    const host = typeof window !== 'undefined' ? window.location.hostname : 'este endereço';
+    return {
+      code: 'auth/unauthorized-domain',
+      isUnauthorizedDomain: true,
+      message: `O domínio "${host}" não está autorizado no login Google deste projeto. Abra o painel pelo endereço do servidor publicado ou adicione "${host}" nos domínios autorizados do Firebase Authentication.`,
+    };
+  }
+
+  if (combined.includes('auth/popup-blocked')) {
+    return {
+      code: 'auth/popup-blocked',
+      isUnauthorizedDomain: false,
+      message: 'O navegador bloqueou a janela de login do Google. Permita pop-ups para este endereço e tente novamente.',
+    };
+  }
+
+  if (combined.includes('auth/popup-closed-by-user') || combined.includes('auth/cancelled-popup-request')) {
+    return {
+      code: 'auth/popup-closed-by-user',
+      isUnauthorizedDomain: false,
+      message: 'A janela de login foi fechada antes de concluir a autenticação.',
+    };
+  }
+
+  if (combined.includes('auth/network-request-failed')) {
+    return {
+      code: 'auth/network-request-failed',
+      isUnauthorizedDomain: false,
+      message: 'Falha de conexão ao autenticar com o Google. Verifique sua internet e tente novamente.',
+    };
+  }
+
+  return {
+    code: rawCode || 'auth/unknown',
+    isUnauthorizedDomain: false,
+    message: rawMsg || 'Falha na autenticação Google.',
+  };
+}
+
 export async function logout(): Promise<void> {
   cachedAccessToken = null;
   await signOut(auth);

@@ -67,6 +67,10 @@ async function startServer() {
   // =========================================================================
   // Editorial Automation API (Gmail Lawletter/The News + Gemini + Telegram)
   // =========================================================================
+  app.get('/api/editorial/runtime-check', (_req, res) => {
+    res.json({ apiOnline: true });
+  });
+
   app.get('/api/editorial/status', async (req, res) => {
     try {
       await verifyGoogleBearerUser(req.headers.authorization);
