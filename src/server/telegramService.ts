@@ -1,11 +1,11 @@
-import { publishArticleToBlog } from './blogPublisher';
-import { generateEditorialArticle } from './geminiArticleEngine';
-import { escapeHtml, safeFetchPublicUrlText } from './security';
+import { publishArticleToBlog } from './blogPublisher.js';
+import { generateEditorialArticle } from './geminiArticleEngine.js';
+import { escapeHtml, safeFetchPublicUrlText } from './security.js';
 import {
   getLastTelegramUpdateId,
   recordPublishedArticle,
   setLastTelegramUpdateId,
-} from './stateStore';
+} from './stateStore.js';
 
 export interface TelegramUpdate {
   update_id: number;

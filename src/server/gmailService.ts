@@ -1,4 +1,4 @@
-import { stripHtmlToReadableText } from './security';
+import { stripHtmlToReadableText } from './security.js';
 
 export interface NewsletterEmail {
   messageId: string;

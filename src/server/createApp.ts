@@ -1,24 +1,23 @@
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
-import { publishArticleToBlog } from './blogPublisher';
+import { publishArticleToBlog } from './blogPublisher.js';
 import {
   analyzeNewsletterForOffice,
   generateEditorialArticle,
   PRACTICE_AREAS,
   type PracticeArea,
-} from './geminiArticleEngine';
-import { getGitHubConfig } from './githubPublisher';
-import { fetchDailyNewsletterEmails } from './gmailService';
+} from './geminiArticleEngine.js';
+import { getGitHubConfig } from './githubPublisher.js';
+import { fetchDailyNewsletterEmails } from './gmailService.js';
 import {
   assertSafePublicUrl,
   AUTHORIZED_ADMIN_EMAIL,
   safeFetchPublicUrlText,
   timingSafeSecretMatch,
   verifyGoogleBearerUser,
-} from './security';
-import { loadState, markEmailProcessed, recordPublishedArticle } from './stateStore';
+} from './security.js';
+import { loadState, markEmailProcessed, recordPublishedArticle } from './stateStore.js';
 import {
   getTelegramStatus,
   notifyTelegramNewPost,
@@ -27,11 +26,9 @@ import {
   registerTelegramWebhook,
   sendTelegramTestMessage,
   type TelegramUpdate,
-} from './telegramService';
+} from './telegramService.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT_DIR = path.resolve(__dirname, '../..');
+const ROOT_DIR = process.cwd();
 
 export function createEditorialApp(options?: {
   serverless?: boolean;

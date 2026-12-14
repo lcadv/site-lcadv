@@ -3,8 +3,8 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createEditorialApp } from './src/server/createApp';
-import { startTelegramPolling } from './src/server/telegramService';
+import { createEditorialApp } from './src/server/createApp.js';
+import { startTelegramPolling } from './src/server/telegramService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

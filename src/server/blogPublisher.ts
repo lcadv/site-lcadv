@@ -1,19 +1,16 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
-import type { GeneratedArticleData, PracticeArea } from './geminiArticleEngine';
+import type { GeneratedArticleData, PracticeArea } from './geminiArticleEngine.js';
 import {
   commitFilesToGitHub,
   getGitHubConfig,
   getGitHubDefaultBranch,
   getGitHubFileText,
   githubFileExists,
-} from './githubPublisher';
-import { escapeHtml, resolveSafePathWithin, sanitizeSlug } from './security';
+} from './githubPublisher.js';
+import { escapeHtml, resolveSafePathWithin, sanitizeSlug } from './security.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const ROOT_DIR = path.resolve(__dirname, '../..');
+const ROOT_DIR = process.cwd();
 const BLOG_DIR = path.join(ROOT_DIR, 'blog');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const DIST_BLOG_DIR = path.join(DIST_DIR, 'blog');

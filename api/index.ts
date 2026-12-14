@@ -1,5 +1,4 @@
-import 'dotenv/config';
-import { createEditorialApp } from '../src/server/createApp';
+import { createEditorialApp } from '../src/server/createApp.js';
 
 const app = createEditorialApp({ serverless: true, isProduction: true });
 
