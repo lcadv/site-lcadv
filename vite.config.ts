@@ -42,10 +42,15 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          politica_privacidade: path.resolve(__dirname, 'politica-de-privacidade.html'),
           blog: path.resolve(__dirname, 'blog/index.html'),
           blog_busca_apreensao: path.resolve(__dirname, 'blog/busca-e-apreensao-de-veiculo-financiado.html'),
           blog_revisional_veiculo: path.resolve(__dirname, 'blog/revisional-juros-financiamento-de-veiculo.html'),
           blog_suspensao_leilao: path.resolve(__dirname, 'blog/suspensao-leilao-extrajudicial-de-imovel.html'),
+          blog_adjudicacao_compulsoria: path.resolve(__dirname, 'blog/adjudicacao-compulsoria-extrajudicial-e-judicial.html'),
+          blog_regularizacao_imovel: path.resolve(__dirname, 'blog/regularizacao-de-imovel-e-analise-de-matricula.html'),
+          blog_inventario: path.resolve(__dirname, 'blog/inventario-extrajudicial-em-cartorio-e-judicial.html'),
+          blog_partilha_bens: path.resolve(__dirname, 'blog/partilha-de-bens-e-planejamento-sucessorio.html'),
           blog_voo_o_que_fazer: path.resolve(__dirname, 'blog/meu-voo-foi-cancelado-ou-atrasado-o-que-fazer.html'),
           blog_cancelamento_voo: path.resolve(__dirname, 'blog/cancelamento-de-voo-direitos-e-indenizacao.html'),
           blog_atraso_voo: path.resolve(__dirname, 'blog/atraso-de-voo-superior-a-4-horas-indenizacao.html'),

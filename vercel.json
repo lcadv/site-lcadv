@@ -22,6 +22,26 @@
       "permanent": true
     },
     {
+      "source": "/adjudicacao-compulsoria-extrajudicial-e-judicial",
+      "destination": "/blog/adjudicacao-compulsoria-extrajudicial-e-judicial",
+      "permanent": true
+    },
+    {
+      "source": "/regularizacao-de-imovel-e-analise-de-matricula",
+      "destination": "/blog/regularizacao-de-imovel-e-analise-de-matricula",
+      "permanent": true
+    },
+    {
+      "source": "/inventario-extrajudicial-em-cartorio-e-judicial",
+      "destination": "/blog/inventario-extrajudicial-em-cartorio-e-judicial",
+      "permanent": true
+    },
+    {
+      "source": "/partilha-de-bens-e-planejamento-sucessorio",
+      "destination": "/blog/partilha-de-bens-e-planejamento-sucessorio",
+      "permanent": true
+    },
+    {
       "source": "/meu-voo-foi-cancelado-ou-atrasado-o-que-fazer",
       "destination": "/blog/meu-voo-foi-cancelado-ou-atrasado-o-que-fazer",
       "permanent": true

@@ -39,6 +39,9 @@ async function startServer() {
   if (isProduction) {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir, { extensions: ['html'] }));
+    app.get('/politica-de-privacidade', (_req, res) => {
+      res.sendFile(path.resolve(distDir, 'politica-de-privacidade.html'));
+    });
     app.get('/blog', (_req, res) => {
       res.sendFile(path.resolve(distDir, 'blog/index.html'));
     });
@@ -50,7 +53,9 @@ async function startServer() {
     app.use((req, _res, next) => {
       const [pathname, query] = req.url.split('?');
       const suffix = query ? `?${query}` : '';
-      if (pathname === '/blog' || pathname === '/blog/') {
+      if (pathname === '/politica-de-privacidade' || pathname === '/politica-de-privacidade/') {
+        req.url = `/politica-de-privacidade.html${suffix}`;
+      } else if (pathname === '/blog' || pathname === '/blog/') {
         req.url = `/blog/index.html${suffix}`;
       } else if (pathname.startsWith('/blog/') && !pathname.endsWith('.html')) {
         const candidate = path.resolve(__dirname, `${pathname.slice(1)}.html`);

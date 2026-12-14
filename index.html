@@ -10,6 +10,12 @@
     />
     <link rel="canonical" href="https://lucascavalcante.adv.br/" />
 
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64x64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
     <!-- Open Graph -->
     <meta property="og:title" content="Lucas Cavalcante Advocacia | Excelência e Compromisso Jurídico" />
     <meta
@@ -20,6 +26,10 @@
     <meta property="og:url" content="https://lucascavalcante.adv.br/" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Lucas Cavalcante Advocacia" />
+    <meta
+      property="og:image"
+      content="https://lucascavalcante.adv.br/src/assets/images/hero_courthouse_architecture_1796746029858.jpg"
+    />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -27,6 +37,10 @@
     <meta
       name="twitter:description"
       content="Proteção patrimonial, gestão de passivos bancários e tributários, Direito Aeroportuário, Imobiliário e Sucessório."
+    />
+    <meta
+      name="twitter:image"
+      content="https://lucascavalcante.adv.br/src/assets/images/hero_courthouse_architecture_1796746029858.jpg"
     />
 
     <!-- Google Fonts: Cinzel & Montserrat -->
@@ -39,41 +53,84 @@
 
     <link rel="stylesheet" href="/assets/css/styles.css" />
 
-    <!-- Schema.org JSON-LD: LegalService -->
+    <!-- Schema.org JSON-LD: LegalService + FAQPage -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LegalService",
-        "name": "Lucas Cavalcante Advocacia",
-        "description": "Escritório de advocacia com atuação estratégica em Direito Bancário, Consumidor e Aeroportuário, Tributário, Imobiliário e Registral, Sucessório e Civil.",
-        "url": "https://lucascavalcante.adv.br/",
-        "telephone": "+55 83 98146-8626",
-        "email": "adv.lucascavalcante@gmail.com",
-        "priceRange": "$$$$",
-        "founder": {
-          "@type": "Person",
-          "name": "Lucas Cavalcante Vasconcelos",
-          "jobTitle": "Advogado — OAB/PB 25.851"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Av. Gov. Flávio Ribeiro Coutinho, 500, Sala 438 - Jardim Oceania",
-          "addressLocality": "João Pessoa",
-          "addressRegion": "PB",
-          "postalCode": "58037-005",
-          "addressCountry": "BR"
-        },
-        "areaServed": [
+        "@graph": [
           {
-            "@type": "City",
-            "name": "João Pessoa"
+            "@type": "LegalService",
+            "name": "Lucas Cavalcante Advocacia",
+            "image": "https://lucascavalcante.adv.br/src/assets/images/hero_courthouse_architecture_1796746029858.jpg",
+            "description": "Escritório de advocacia com atuação estratégica em Direito Bancário, Consumidor e Aeroportuário, Tributário, Imobiliário e Registral, Sucessório e Civil.",
+            "url": "https://lucascavalcante.adv.br/",
+            "telephone": "+55 83 98146-8626",
+            "email": "adv.lucascavalcante@gmail.com",
+            "priceRange": "$$$$",
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=Av.+Gov.+Fl%C3%A1vio+Ribeiro+Coutinho,+500,+Sala+438,+Jardim+Oceania,+Jo%C3%A3o+Pessoa+-+PB",
+            "founder": {
+              "@type": "Person",
+              "name": "Lucas Cavalcante Vasconcelos",
+              "jobTitle": "Advogado — OAB/PB 25.851"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Av. Gov. Flávio Ribeiro Coutinho, 500, Sala 438 - Jardim Oceania",
+              "addressLocality": "João Pessoa",
+              "addressRegion": "PB",
+              "postalCode": "58037-005",
+              "addressCountry": "BR"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "João Pessoa"
+              },
+              {
+                "@type": "Country",
+                "name": "Brasil"
+              }
+            ],
+            "openingHours": "Mo-Fr 08:30-18:30"
           },
           {
-            "@type": "Country",
-            "name": "Brasil"
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "O escritório atende apenas em João Pessoa/PB ou também online em outros Estados?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A sede física fica em João Pessoa/PB (Jardim Oceania), com atendimento presencial mediante agendamento, e o escritório atua de forma 100% digital em todo o Brasil via WhatsApp, reuniões por vídeo e peticionamento eletrônico em todos os tribunais."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Como funciona o primeiro contato pelo WhatsApp?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Você envia um resumo objetivo da sua situação (ou preenche o formulário do site) diretamente para o WhatsApp oficial do escritório. Analisamos se há prazos urgentes em curso e indicamos quais documentos iniciais são necessários para diagnóstico técnico."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Em casos urgentes, como busca e apreensão ou leilão de imóvel, o atendimento é imediato?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Casos com prazos fatais curtos — como 5 dias corridos e 15 dias úteis na busca e apreensão de veículos, leilões extrajudiciais marcados ou execuções fiscais com bloqueio Sisbajud — recebem prioridade na triagem documental."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Posso contratar uma análise preventiva de contrato ou matrícula antes de assinar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. Realizamos análise jurídica prévia de contratos bancários, empresariais e de compra e venda imobiliária (due diligence com análise de matrícula e certidões) antes da assinatura ou pagamento de sinal."
+                }
+              }
+            ]
           }
-        ],
-        "openingHours": "Mo-Fr 08:30-18:30"
+        ]
       }
     </script>
   </head>
@@ -94,7 +151,7 @@
           <a href="#inicio" class="site-nav__link" aria-current="page">Início</a>
           <a href="#escritorio" class="site-nav__link">Escritório</a>
           <a href="#areas" class="site-nav__link">Áreas de Atuação</a>
-          <a href="/blog/index.html" class="site-nav__link">Blog</a>
+          <a href="/blog" class="site-nav__link">Blog</a>
           <a href="#contato" class="site-nav__link">Contato</a>
         </nav>
 
@@ -133,7 +190,7 @@
           <li><a href="#inicio" class="mobile-drawer__link">Início</a></li>
           <li><a href="#escritorio" class="mobile-drawer__link">Escritório</a></li>
           <li><a href="#areas" class="mobile-drawer__link">Áreas de Atuação</a></li>
-          <li><a href="/blog/index.html" class="mobile-drawer__link">Blog por Área</a></li>
+          <li><a href="/blog" class="mobile-drawer__link">Blog por Área</a></li>
           <li><a href="#contato" class="mobile-drawer__link">Contato</a></li>
           <li>
             <a
@@ -242,18 +299,30 @@
                 apreensão de veículos, revisão de financiamentos e juros abusivos, cartão de crédito,
                 superendividamento e proteção contra bloqueios e execuções.
               </p>
-              <a
-                href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Banc%C3%A1rio."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="area-card__link"
-              >
-                <span>Consultar no WhatsApp</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="13 6 19 12 13 18" />
-                </svg>
-              </a>
+              <div class="area-card__actions">
+                <a
+                  href="/blog?categoria=Direito+Banc%C3%A1rio"
+                  class="area-card__link area-card__link--muted"
+                >
+                  <span>Ver guias da área</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Banc%C3%A1rio."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="area-card__link"
+                >
+                  <span>Consultar no WhatsApp</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+              </div>
             </article>
 
             <article class="area-card">
@@ -269,18 +338,30 @@
                 voos, extravio de bagagem, overbooking, perda de compromissos, cobranças indevidas e
                 indenizações por danos materiais e morais.
               </p>
-              <a
-                href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20do%20Consumidor%20ou%20Aeroportu%C3%A1rio."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="area-card__link"
-              >
-                <span>Consultar no WhatsApp</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="13 6 19 12 13 18" />
-                </svg>
-              </a>
+              <div class="area-card__actions">
+                <a
+                  href="/blog?categoria=Direito+A%C3%A9reo"
+                  class="area-card__link area-card__link--muted"
+                >
+                  <span>Ver guias da área</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20do%20Consumidor%20ou%20Aeroportu%C3%A1rio."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="area-card__link"
+                >
+                  <span>Consultar no WhatsApp</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+              </div>
             </article>
 
             <article class="area-card">
@@ -297,18 +378,30 @@
                 parcelamentos vantajosos e negociação de débitos para reduzir encargos e preservar a
                 continuidade financeira de empresas e sócios.
               </p>
-              <a
-                href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Tribut%C3%A1rio."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="area-card__link"
-              >
-                <span>Consultar no WhatsApp</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="13 6 19 12 13 18" />
-                </svg>
-              </a>
+              <div class="area-card__actions">
+                <a
+                  href="/blog?categoria=Direito+Tribut%C3%A1rio"
+                  class="area-card__link area-card__link--muted"
+                >
+                  <span>Ver guias da área</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Tribut%C3%A1rio."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="area-card__link"
+                >
+                  <span>Consultar no WhatsApp</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+              </div>
             </article>
 
             <article class="area-card">
@@ -325,18 +418,30 @@
                 em cartório, análise de matrícula, transferência segura da propriedade e solução de
                 entraves registrais com segurança jurídica.
               </p>
-              <a
-                href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Imobili%C3%A1rio%20e%20Registral."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="area-card__link"
-              >
-                <span>Consultar no WhatsApp</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="13 6 19 12 13 18" />
-                </svg>
-              </a>
+              <div class="area-card__actions">
+                <a
+                  href="/blog?categoria=Direito+Imobili%C3%A1rio"
+                  class="area-card__link area-card__link--muted"
+                >
+                  <span>Ver guias da área</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Imobili%C3%A1rio%20e%20Registral."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="area-card__link"
+                >
+                  <span>Consultar no WhatsApp</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+              </div>
             </article>
 
             <article class="area-card">
@@ -354,18 +459,30 @@
                 partilha equilibrada de bens, prevenção de conflitos familiares e regularização do
                 patrimônio deixado aos herdeiros.
               </p>
-              <a
-                href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20Invent%C3%A1rio%20ou%20Direito%20Sucess%C3%B3rio."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="area-card__link"
-              >
-                <span>Consultar no WhatsApp</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="13 6 19 12 13 18" />
-                </svg>
-              </a>
+              <div class="area-card__actions">
+                <a
+                  href="/blog?categoria=Direito+Sucess%C3%B3rio"
+                  class="area-card__link area-card__link--muted"
+                >
+                  <span>Ver guias da área</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20Invent%C3%A1rio%20ou%20Direito%20Sucess%C3%B3rio."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="area-card__link"
+                >
+                  <span>Consultar no WhatsApp</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+              </div>
             </article>
 
             <article class="area-card">
@@ -384,18 +501,30 @@
                 responsabilidade civil e atuação preventiva para blindar negócios e evitar litígios
                 onerosos no futuro.
               </p>
-              <a
-                href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Civil%20ou%20An%C3%A1lise%20de%20Contratos."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="area-card__link"
-              >
-                <span>Consultar no WhatsApp</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="13 6 19 12 13 18" />
-                </svg>
-              </a>
+              <div class="area-card__actions">
+                <a
+                  href="/blog?categoria=Contratos+e+Banc%C3%A1rio"
+                  class="area-card__link area-card__link--muted"
+                >
+                  <span>Ver guias da área</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Civil%20ou%20An%C3%A1lise%20de%20Contratos."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="area-card__link"
+                >
+                  <span>Consultar no WhatsApp</span>
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+              </div>
             </article>
           </div>
         </div>
@@ -484,7 +613,7 @@
               <span class="section-kicker">Conteúdo Jurídico Prático</span>
               <h2>Artigos por Área</h2>
             </div>
-            <a href="/blog/index.html" class="btn btn--secondary">Explorar Blog por Área</a>
+            <a href="/blog" class="btn btn--secondary">Explorar Blog por Área</a>
           </div>
 
           <p class="section-lead mb-2">
@@ -516,6 +645,22 @@
               aria-pressed="false"
             >
               Direito Tributário
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-category="Direito Imobiliário"
+              aria-pressed="false"
+            >
+              Direito Imobiliário
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter-category="Direito Sucessório"
+              aria-pressed="false"
+            >
+              Direito Sucessório
             </button>
             <button
               type="button"
@@ -565,7 +710,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/busca-e-apreensao-de-veiculo-financiado.html">
+                    <a href="/blog/busca-e-apreensao-de-veiculo-financiado">
                       Busca e Apreensão de Veículo Financiado
                     </a>
                   </h3>
@@ -577,7 +722,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/busca-e-apreensao-de-veiculo-financiado.html"
+                    href="/blog/busca-e-apreensao-de-veiculo-financiado"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -619,7 +764,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/revisional-juros-financiamento-de-veiculo.html">
+                    <a href="/blog/revisional-juros-financiamento-de-veiculo">
                       Revisional de Juros em Financiamento de Veículo
                     </a>
                   </h3>
@@ -631,7 +776,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/revisional-juros-financiamento-de-veiculo.html"
+                    href="/blog/revisional-juros-financiamento-de-veiculo"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -673,7 +818,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/suspensao-leilao-extrajudicial-de-imovel.html">
+                    <a href="/blog/suspensao-leilao-extrajudicial-de-imovel">
                       Suspensão de Leilão Extrajudicial de Imóvel
                     </a>
                   </h3>
@@ -685,7 +830,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/suspensao-leilao-extrajudicial-de-imovel.html"
+                    href="/blog/suspensao-leilao-extrajudicial-de-imovel"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -727,7 +872,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/meu-voo-foi-cancelado-ou-atrasado-o-que-fazer.html">
+                    <a href="/blog/meu-voo-foi-cancelado-ou-atrasado-o-que-fazer">
                       Meu Voo Foi Cancelado ou Atrasado: O Que Fazer
                     </a>
                   </h3>
@@ -738,7 +883,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/meu-voo-foi-cancelado-ou-atrasado-o-que-fazer.html"
+                    href="/blog/meu-voo-foi-cancelado-ou-atrasado-o-que-fazer"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -780,7 +925,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/cancelamento-de-voo-direitos-e-indenizacao.html">
+                    <a href="/blog/cancelamento-de-voo-direitos-e-indenizacao">
                       Cancelamento de Voo: Direitos e Indenização
                     </a>
                   </h3>
@@ -791,7 +936,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/cancelamento-de-voo-direitos-e-indenizacao.html"
+                    href="/blog/cancelamento-de-voo-direitos-e-indenizacao"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -833,7 +978,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/atraso-de-voo-superior-a-4-horas-indenizacao.html">
+                    <a href="/blog/atraso-de-voo-superior-a-4-horas-indenizacao">
                       Atraso de Voo Superior a 4 Horas e Indenização
                     </a>
                   </h3>
@@ -844,7 +989,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/atraso-de-voo-superior-a-4-horas-indenizacao.html"
+                    href="/blog/atraso-de-voo-superior-a-4-horas-indenizacao"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -886,7 +1031,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/extravio-de-bagagem-parcial-e-total.html">
+                    <a href="/blog/extravio-de-bagagem-parcial-e-total">
                       Extravio de Bagagem Parcial e Total
                     </a>
                   </h3>
@@ -897,7 +1042,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/extravio-de-bagagem-parcial-e-total.html"
+                    href="/blog/extravio-de-bagagem-parcial-e-total"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -939,7 +1084,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/voo-nacional-e-internacional-direitos-e-prazos.html">
+                    <a href="/blog/voo-nacional-e-internacional-direitos-e-prazos">
                       Voo Nacional e Internacional: Direitos e Prazos
                     </a>
                   </h3>
@@ -950,7 +1095,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/voo-nacional-e-internacional-direitos-e-prazos.html"
+                    href="/blog/voo-nacional-e-internacional-direitos-e-prazos"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -992,7 +1137,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/transacao-tributaria-como-reduzir-dividas-da-empresa.html">
+                    <a href="/blog/transacao-tributaria-como-reduzir-dividas-da-empresa">
                       Transação Tributária: Como Reduzir Dívidas da Empresa
                     </a>
                   </h3>
@@ -1004,7 +1149,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/transacao-tributaria-como-reduzir-dividas-da-empresa.html"
+                    href="/blog/transacao-tributaria-como-reduzir-dividas-da-empresa"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -1046,7 +1191,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/parcelamento-tributario-ou-transacao-qual-escolher.html">
+                    <a href="/blog/parcelamento-tributario-ou-transacao-qual-escolher">
                       Parcelamento Tributário ou Transação: Qual Escolher
                     </a>
                   </h3>
@@ -1057,7 +1202,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/parcelamento-tributario-ou-transacao-qual-escolher.html"
+                    href="/blog/parcelamento-tributario-ou-transacao-qual-escolher"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -1099,7 +1244,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/execucao-fiscal-como-defender-o-patrimonio-da-empresa.html">
+                    <a href="/blog/execucao-fiscal-como-defender-o-patrimonio-da-empresa">
                       Execução Fiscal: Como Defender o Patrimônio da Empresa
                     </a>
                   </h3>
@@ -1110,7 +1255,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/execucao-fiscal-como-defender-o-patrimonio-da-empresa.html"
+                    href="/blog/execucao-fiscal-como-defender-o-patrimonio-da-empresa"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -1152,7 +1297,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/prescricao-tributaria-e-nulidade-de-divida-ativa.html">
+                    <a href="/blog/prescricao-tributaria-e-nulidade-de-divida-ativa">
                       Prescrição Tributária e Nulidade de Dívida Ativa
                     </a>
                   </h3>
@@ -1163,7 +1308,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/prescricao-tributaria-e-nulidade-de-divida-ativa.html"
+                    href="/blog/prescricao-tributaria-e-nulidade-de-divida-ativa"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -1205,7 +1350,7 @@
                     <time datetime="2026-12-12">12 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/regularizacao-fiscal-e-certidao-negativa-cnd-para-empresas.html">
+                    <a href="/blog/regularizacao-fiscal-e-certidao-negativa-cnd-para-empresas">
                       Regularização Fiscal e Certidão Negativa para Empresas
                     </a>
                   </h3>
@@ -1216,7 +1361,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/regularizacao-fiscal-e-certidao-negativa-cnd-para-empresas.html"
+                    href="/blog/regularizacao-fiscal-e-certidao-negativa-cnd-para-empresas"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -1239,12 +1384,224 @@
 
             <article
               class="post-card post-card--featured is-hidden"
+              data-article-category="Direito Imobiliário"
+            >
+              <div class="post-card__media img-fallback">
+                <img
+                  src="/src/assets/images/imobiliario_adjudicacao_ptbr_1797242485599.jpg"
+                  alt="Fachada residencial contemporânea representando adjudicação compulsória de imóvel"
+                  width="800"
+                  height="600"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="post-card__content">
+                <div class="post-card__body">
+                  <div class="post-meta">
+                    <span>Direito Imobiliário</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime="2026-12-14">14 Dez 2026</time>
+                  </div>
+                  <h3 class="post-card__title">
+                    <a href="/blog/adjudicacao-compulsoria-extrajudicial-e-judicial">
+                      Adjudicação Compulsória Extrajudicial e Judicial
+                    </a>
+                  </h3>
+                  <p class="post-card__excerpt">
+                    Entenda como transferir o imóvel quitado diretamente em cartório pela Lei nº
+                    14.382/2022 ou pela via judicial quando o vendedor não assina a escritura.
+                  </p>
+                </div>
+                <div class="post-card__footer">
+                  <a
+                    href="/blog/adjudicacao-compulsoria-extrajudicial-e-judicial"
+                    class="post-card__link"
+                  >
+                    Ler Artigo Completo
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="13 6 19 12 13 18" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20Adjudica%C3%A7%C3%A3o%20Compuls%C3%B3ria%20de%20im%C3%B3vel."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="post-card__link"
+                  >
+                    Analisar no WhatsApp
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="post-card post-card--featured is-hidden"
+              data-article-category="Direito Imobiliário"
+            >
+              <div class="post-card__media img-fallback">
+                <img
+                  src="/src/assets/images/imobiliario_matricula_ptbr_1797242485041.jpg"
+                  alt="Chaves residenciais, plantas e pasta jurídica representando análise de matrícula imobiliária"
+                  width="800"
+                  height="600"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="post-card__content">
+                <div class="post-card__body">
+                  <div class="post-meta">
+                    <span>Direito Imobiliário</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime="2026-12-14">14 Dez 2026</time>
+                  </div>
+                  <h3 class="post-card__title">
+                    <a href="/blog/regularizacao-de-imovel-e-analise-de-matricula">
+                      Regularização de Imóvel e Análise de Matrícula
+                    </a>
+                  </h3>
+                  <p class="post-card__excerpt">
+                    Aprenda como funciona a due diligence imobiliária, a leitura de registros e
+                    averbações na matrícula e os caminhos para regularizar imóveis irregulares.
+                  </p>
+                </div>
+                <div class="post-card__footer">
+                  <a
+                    href="/blog/regularizacao-de-imovel-e-analise-de-matricula"
+                    class="post-card__link"
+                  >
+                    Ler Artigo Completo
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="13 6 19 12 13 18" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Quero%20analisar%20a%20matr%C3%ADcula%20ou%20regularizar%20um%20im%C3%B3vel."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="post-card__link"
+                  >
+                    Auditar no WhatsApp
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="post-card post-card--featured is-hidden"
+              data-article-category="Direito Sucessório"
+            >
+              <div class="post-card__media img-fallback">
+                <img
+                  src="/src/assets/images/sucessorio_inventario_ptbr_1797242485348.jpg"
+                  alt="Biblioteca jurídica e pasta executiva simbolizando inventário em cartório e judicial"
+                  width="800"
+                  height="600"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="post-card__content">
+                <div class="post-card__body">
+                  <div class="post-meta">
+                    <span>Direito Sucessório</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime="2026-12-14">14 Dez 2026</time>
+                  </div>
+                  <h3 class="post-card__title">
+                    <a href="/blog/inventario-extrajudicial-em-cartorio-e-judicial">
+                      Inventário Extrajudicial em Cartório e Judicial
+                    </a>
+                  </h3>
+                  <p class="post-card__excerpt">
+                    Veja os requisitos atualizados da Resolução CNJ 571/2024, o prazo de 60 dias
+                    para evitar multa sobre o ITCMD e os documentos necessários para a família.
+                  </p>
+                </div>
+                <div class="post-card__footer">
+                  <a
+                    href="/blog/inventario-extrajudicial-em-cartorio-e-judicial"
+                    class="post-card__link"
+                  >
+                    Ler Artigo Completo
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="13 6 19 12 13 18" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20Invent%C3%A1rio."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="post-card__link"
+                  >
+                    Orientação no WhatsApp
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="post-card post-card--featured is-hidden"
+              data-article-category="Direito Sucessório"
+            >
+              <div class="post-card__media img-fallback">
+                <img
+                  src="/src/assets/images/sucessorio_partilha_ptbr_1797242486214.jpg"
+                  alt="Portas de madeira em arquitetura clássica representando patrimônio familiar e sucessão"
+                  width="800"
+                  height="600"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="post-card__content">
+                <div class="post-card__body">
+                  <div class="post-meta">
+                    <span>Direito Sucessório</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime="2026-12-14">14 Dez 2026</time>
+                  </div>
+                  <h3 class="post-card__title">
+                    <a href="/blog/partilha-de-bens-e-planejamento-sucessorio">
+                      Partilha de Bens e Planejamento Sucessório
+                    </a>
+                  </h3>
+                  <p class="post-card__excerpt">
+                    Entenda meação vs. herança nos regimes de bens, doação com reserva de usufruto,
+                    testamento público e ferramentas para prevenir conflitos familiares.
+                  </p>
+                </div>
+                <div class="post-card__footer">
+                  <a
+                    href="/blog/partilha-de-bens-e-planejamento-sucessorio"
+                    class="post-card__link"
+                  >
+                    Ler Artigo Completo
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="13 6 19 12 13 18" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20Planejamento%20Sucess%C3%B3rio."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="post-card__link"
+                  >
+                    Consultar no WhatsApp
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="post-card post-card--featured is-hidden"
               data-article-category="Direito do Consumidor"
             >
               <div class="post-card__media img-fallback">
                 <img
-                  src="/src/assets/images/article_corporate_contracts_1796746029907.jpg"
-                  alt="Documentos contratuais e análises jurídicas sobre mesa escura"
+                  src="/src/assets/images/consumidor_direitos_ptbr_1797242484052.jpg"
+                  alt="Pasta jurídica em couro preto, caneta-tinteiro e óculos sobre mesa de madeira"
                   width="800"
                   height="600"
                   referrerpolicy="no-referrer"
@@ -1258,7 +1615,7 @@
                     <time datetime="2026-12-05">05 Dez 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/guia-pratico-direitos-do-consumidor.html">
+                    <a href="/blog/guia-pratico-direitos-do-consumidor">
                       Guia Prático dos Direitos do Consumidor
                     </a>
                   </h3>
@@ -1270,7 +1627,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/guia-pratico-direitos-do-consumidor.html"
+                    href="/blog/guia-pratico-direitos-do-consumidor"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -1312,7 +1669,7 @@
                     <time datetime="2026-11-28">28 Nov 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/como-funciona-analise-de-contratos.html">
+                    <a href="/blog/como-funciona-analise-de-contratos">
                       Como Funciona a Análise de Contratos
                     </a>
                   </h3>
@@ -1324,7 +1681,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/como-funciona-analise-de-contratos.html"
+                    href="/blog/como-funciona-analise-de-contratos"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -1366,7 +1723,7 @@
                     <time datetime="2026-11-18">18 Nov 2026</time>
                   </div>
                   <h3 class="post-card__title">
-                    <a href="/blog/prazos-e-documentos-essenciais.html">
+                    <a href="/blog/prazos-e-documentos-essenciais">
                       Prazos e Documentos Essenciais
                     </a>
                   </h3>
@@ -1378,7 +1735,7 @@
                 </div>
                 <div class="post-card__footer">
                   <a
-                    href="/blog/prazos-e-documentos-essenciais.html"
+                    href="/blog/prazos-e-documentos-essenciais"
                     class="post-card__link"
                   >
                     Ler Artigo Completo
@@ -1398,6 +1755,92 @@
                 </div>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção Perguntas Frequentes (FAQ) -->
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header section-header--split">
+            <div>
+              <span class="section-kicker">Dúvidas Comuns</span>
+              <h2>Perguntas Frequentes</h2>
+            </div>
+            <p class="section-lead">
+              Esclarecimentos objetivos sobre atendimento presencial em João Pessoa/PB, atuação
+              digital em todo o Brasil e triagem inicial de documentos.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                O escritório atende apenas em João Pessoa/PB ou também online em outros Estados?
+              </summary>
+              <p class="faq-item__a">
+                Nossa sede física fica em João Pessoa/PB (Av. Gov. Flávio Ribeiro Coutinho, 500, Sala
+                438, Jardim Oceania), onde realizamos atendimentos presenciais com hora marcada.
+                Também atendemos clientes e empresas em todo o Brasil de forma digital, por WhatsApp,
+                videoconferência e peticionamento eletrônico em todos os tribunais.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                Como funciona o primeiro contato pelo WhatsApp?
+              </summary>
+              <p class="faq-item__a">
+                Ao clicar nos botões de WhatsApp ou enviar o resumo no formulário abaixo, você fala
+                diretamente com o escritório. Realizamos uma triagem objetiva do caso, verificamos se
+                há prazos urgentes correndo e informamos os documentos essenciais para análise técnica.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                Em situações urgentes, como busca e apreensão ou leilão, o atendimento é imediato?
+              </summary>
+              <p class="faq-item__a">
+                Sim. Casos com prazos fatais curtos — como 5 dias corridos e 15 dias úteis na busca e
+                apreensão de veículos, leilão extrajudicial de imóvel marcado ou bloqueio de contas em
+                execução fiscal — recebem prioridade de análise documental.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                Posso contratar uma análise preventiva de contrato ou matrícula antes de assinar?
+              </summary>
+              <p class="faq-item__a">
+                Sim. A atuação preventiva evita prejuízos futuros: revisamos contratos bancários,
+                particulares e empresariais, além de realizarmos due diligence imobiliária completa
+                (análise de matrícula, ônus e certidões dos vendedores) antes da assinatura ou
+                pagamento de sinal.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                Como saber se minha empresa tem direito à redução de dívidas na Transação Tributária?
+              </summary>
+              <p class="faq-item__a">
+                Avaliamos o extrato completo de inscrições na PGFN/e-CAC, a classificação da
+                Capacidade de Pagamento (CAPAG), eventuais débitos prescritos e os editais abertos
+                para calcular os descontos possíveis sobre juros, multas e encargos antes da adesão.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__q">
+                Quais documentos devo guardar após atraso, cancelamento de voo ou extravio de mala?
+              </summary>
+              <p class="faq-item__a">
+                Guarde o cartão de embarque, bilhete eletrônico, fotos dos painéis do aeroporto ou
+                comunicados da companhia aérea, notas fiscais de gastos extras e, em caso de bagagem,
+                o Registro de Irregularidade de Bagagem (RIB) aberto imediatamente no aeroporto.
+              </p>
+            </details>
           </div>
         </div>
       </section>
@@ -1446,18 +1889,32 @@
                 </li>
               </ul>
 
-              <a
-                href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Gostaria%20de%20iniciar%20um%20atendimento%20pelo%20WhatsApp."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--primary btn--full"
-              >
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z" />
-                  <path d="M9.5 8.8c.2-.3.5-.3.8-.2l1 .5c.3.2.4.5.3.8l-.4.9c-.1.2 0 .5.2.7.7.8 1.5 1.5 2.4 2 .2.1.5.1.7-.1l.8-.5c.3-.2.6-.1.8.1l.7.9c.2.3.2.6-.1.9-.6.5-1.5.8-2.3.6-2-.5-4.3-2.5-5.3-4.6-.3-.7-.1-1.6.4-2z" />
-                </svg>
-                Iniciar Conversa Agora no WhatsApp
-              </a>
+              <div class="contact-actions">
+                <a
+                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Gostaria%20de%20iniciar%20um%20atendimento%20pelo%20WhatsApp."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--primary btn--full"
+                >
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z" />
+                    <path d="M9.5 8.8c.2-.3.5-.3.8-.2l1 .5c.3.2.4.5.3.8l-.4.9c-.1.2 0 .5.2.7.7.8 1.5 1.5 2.4 2 .2.1.5.1.7-.1l.8-.5c.3-.2.6-.1.8.1l.7.9c.2.3.2.6-.1.9-.6.5-1.5.8-2.3.6-2-.5-4.3-2.5-5.3-4.6-.3-.7-.1-1.6.4-2z" />
+                  </svg>
+                  Iniciar Conversa Agora no WhatsApp
+                </a>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Av.+Gov.+Fl%C3%A1vio+Ribeiro+Coutinho,+500,+Sala+438,+Jardim+Oceania,+Jo%C3%A3o+Pessoa+-+PB"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--secondary btn--full"
+                >
+                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                  Abrir Rota no Google Maps (João Pessoa/PB)
+                </a>
+              </div>
             </div>
 
             <form id="institutional-contact-form" class="contact-form">
@@ -1551,7 +2008,8 @@
               <li><a href="/#inicio">Início</a></li>
               <li><a href="/#escritorio">O Escritório</a></li>
               <li><a href="/#areas">Áreas de Atuação</a></li>
-              <li><a href="/blog/index.html">Blog por Área</a></li>
+              <li><a href="/blog">Blog por Área</a></li>
+              <li><a href="/#faq">Perguntas Frequentes</a></li>
               <li><a href="/#contato">Contato</a></li>
             </ul>
           </div>
@@ -1560,32 +2018,42 @@
             <h2 class="footer-title">Artigos por Área</h2>
             <ul class="footer-links">
               <li>
-                <a href="/blog/index.html?categoria=Direito+Tribut%C3%A1rio">
+                <a href="/blog?categoria=Direito+Imobili%C3%A1rio">
+                  Direito Imobiliário
+                </a>
+              </li>
+              <li>
+                <a href="/blog?categoria=Direito+Sucess%C3%B3rio">
+                  Direito Sucessório
+                </a>
+              </li>
+              <li>
+                <a href="/blog?categoria=Direito+Tribut%C3%A1rio">
                   Direito Tributário
                 </a>
               </li>
               <li>
-                <a href="/blog/index.html?categoria=Direito+Banc%C3%A1rio">
+                <a href="/blog?categoria=Direito+Banc%C3%A1rio">
                   Direito Bancário
                 </a>
               </li>
               <li>
-                <a href="/blog/index.html?categoria=Direito+A%C3%A9reo">
+                <a href="/blog?categoria=Direito+A%C3%A9reo">
                   Direito Aéreo
                 </a>
               </li>
               <li>
-                <a href="/blog/index.html?categoria=Direito+do+Consumidor">
+                <a href="/blog?categoria=Direito+do+Consumidor">
                   Direito do Consumidor
                 </a>
               </li>
               <li>
-                <a href="/blog/index.html?categoria=Contratos+e+Banc%C3%A1rio">
+                <a href="/blog?categoria=Contratos+e+Banc%C3%A1rio">
                   Contratos e Bancário
                 </a>
               </li>
               <li>
-                <a href="/blog/index.html?categoria=Orienta%C3%A7%C3%A3o+Processual">
+                <a href="/blog?categoria=Orienta%C3%A7%C3%A3o+Processual">
                   Orientação Processual
                 </a>
               </li>
@@ -1611,7 +2079,11 @@
 
         <div class="footer-bottom">
           <span>© 2026 Lucas Cavalcante Advocacia. Todos os direitos reservados.</span>
-          <span>Conteúdo estritamente informativo conforme Provimento nº 205/2021 da OAB.</span>
+          <div class="footer-legal">
+            <a href="/politica-de-privacidade">Política de Privacidade e LGPD</a>
+            <span aria-hidden="true">·</span>
+            <span>Conteúdo informativo conforme Provimento nº 205/2021 da OAB.</span>
+          </div>
         </div>
       </div>
     </footer>

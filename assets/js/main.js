@@ -5,6 +5,34 @@
 
   var WHATSAPP_NUMBER = '5583981468626';
 
+  // Analytics & Conversion Tracking Helper (GA4 / GTM compatible)
+  function trackEvent(eventName, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params || {});
+      }
+      if (Array.isArray(window.dataLayer)) {
+        var payload = { event: eventName };
+        if (params) {
+          Object.keys(params).forEach(function (k) {
+            payload[k] = params[k];
+          });
+        }
+        window.dataLayer.push(payload);
+      }
+    } catch (_err) {
+      // Non-blocking telemetry guard
+    }
+  }
+
+  function normalizeText(value) {
+    return String(value || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
+
   // 1. Mobile Navigation Drawer
   var menuBtn = document.getElementById('mobile-menu-toggle');
   var drawer = document.getElementById('mobile-drawer');
@@ -31,12 +59,58 @@
     });
   }
 
-  // 2. Area-based Article Filter (Home #blog and /blog/index.html)
+  // 2. Area-based Article Filter + Keyword Search (Home #blog and /blog)
   var filterButtons = document.querySelectorAll('[data-filter-category]');
   var articleItems = document.querySelectorAll('[data-article-category]');
+  var searchInput = document.getElementById('blog-search-input');
+  var searchClearBtn = document.getElementById('blog-search-clear');
+  var resultsCountEl = document.getElementById('blog-results-count');
+  var emptyStateEl = document.getElementById('blog-empty-state');
+  var resetFiltersBtn = document.getElementById('blog-reset-filters');
+  var activeCategory = '';
+
+  function filterArticles() {
+    if (!articleItems.length) return;
+
+    var query = searchInput ? normalizeText(searchInput.value) : '';
+    var visibleCount = 0;
+
+    articleItems.forEach(function (item) {
+      var itemCat = item.getAttribute('data-article-category');
+      var matchesCategory = !activeCategory || activeCategory === 'Todas' || itemCat === activeCategory;
+      var matchesQuery = true;
+
+      if (query) {
+        var searchable = normalizeText(item.textContent);
+        matchesQuery = searchable.indexOf(query) !== -1;
+      }
+
+      var shouldShow = matchesCategory && matchesQuery;
+      item.classList.toggle('is-hidden', !shouldShow);
+      if (shouldShow) {
+        visibleCount += 1;
+      }
+    });
+
+    if (searchClearBtn) {
+      searchClearBtn.hidden = !query;
+    }
+
+    if (resultsCountEl) {
+      var labelCat = !activeCategory || activeCategory === 'Todas' ? 'todas as áreas' : activeCategory;
+      var suffix = visibleCount === 1 ? 'artigo encontrado' : 'artigos encontrados';
+      resultsCountEl.textContent = visibleCount + ' ' + suffix + ' em ' + labelCat + '.';
+    }
+
+    if (emptyStateEl) {
+      emptyStateEl.hidden = visibleCount > 0;
+    }
+  }
 
   function applyCategoryFilter(selected) {
     if (!filterButtons.length || !articleItems.length) return;
+
+    activeCategory = selected;
 
     filterButtons.forEach(function (btn) {
       var isMatch = btn.getAttribute('data-filter-category') === selected;
@@ -44,14 +118,7 @@
       btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
 
-    articleItems.forEach(function (item) {
-      var itemCat = item.getAttribute('data-article-category');
-      if (itemCat === selected) {
-        item.classList.remove('is-hidden');
-      } else {
-        item.classList.add('is-hidden');
-      }
-    });
+    filterArticles();
   }
 
   if (filterButtons.length > 0 && articleItems.length > 0) {
@@ -79,7 +146,33 @@
     });
   }
 
-  // 3. Reading Progress Bar (Static Article Pages)
+  if (searchInput) {
+    searchInput.addEventListener('input', filterArticles);
+  }
+
+  if (searchClearBtn && searchInput) {
+    searchClearBtn.addEventListener('click', function () {
+      searchInput.value = '';
+      filterArticles();
+      searchInput.focus();
+    });
+  }
+
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', function () {
+      if (searchInput) {
+        searchInput.value = '';
+      }
+      var allBtn = document.querySelector('[data-filter-category="Todas"]');
+      if (allBtn) {
+        applyCategoryFilter('Todas');
+      } else if (filterButtons.length > 0) {
+        applyCategoryFilter(filterButtons[0].getAttribute('data-filter-category'));
+      }
+    });
+  }
+
+  // 3. Reading Progress Bar (Article Pages)
   var progressBar = document.getElementById('reading-progress-bar');
   if (progressBar) {
     var updateProgress = function () {
@@ -125,7 +218,11 @@
         whatsappDirectLink.style.display = 'inline-flex';
       }
 
-      // Navigate current top-level or anchor cleanly via click simulation on real <a> if user prefers direct launch
+      trackEvent('whatsapp_form_submit', {
+        practice_area: area,
+        page_path: window.location.pathname,
+      });
+
       var tempLink = document.createElement('a');
       tempLink.href = waUrl;
       tempLink.target = '_blank';
@@ -150,4 +247,120 @@
     window.addEventListener('scroll', updateWhatsappVisibility, { passive: true });
     updateWhatsappVisibility();
   }
+
+  // 6. Interactive Document Checklist (Strategic Articles)
+  document.querySelectorAll('[data-doc-checklist]').forEach(function (box) {
+    var checkboxes = box.querySelectorAll('.doc-checklist__checkbox');
+    var statusEl = box.querySelector('[data-checklist-status]');
+    var waLink = box.querySelector('[data-checklist-wa]');
+    var title = box.getAttribute('data-checklist-title') || 'Atendimento Jurídico';
+
+    if (!checkboxes.length || !waLink) return;
+
+    var updateChecklist = function () {
+      var checked = [];
+      var unchecked = [];
+
+      checkboxes.forEach(function (cb) {
+        if (cb.checked) {
+          checked.push(cb.value);
+        } else {
+          unchecked.push(cb.value);
+        }
+      });
+
+      if (statusEl) {
+        var total = checkboxes.length;
+        statusEl.textContent =
+          checked.length + ' de ' + total + (total === 1 ? ' item marcado' : ' itens marcados');
+      }
+
+      var lines = ['Olá, Dr. Lucas Cavalcante. Sobre: ' + title + '.'];
+      if (checked.length > 0) {
+        lines.push('\nJá tenho em mãos:');
+        checked.forEach(function (item) {
+          lines.push('✓ ' + item);
+        });
+      }
+      if (unchecked.length > 0) {
+        lines.push('\nAinda preciso levantar / tirar dúvida:');
+        unchecked.forEach(function (item) {
+          lines.push('○ ' + item);
+        });
+      }
+
+      waLink.setAttribute(
+        'href',
+        'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'))
+      );
+    };
+
+    checkboxes.forEach(function (cb) {
+      cb.addEventListener('change', updateChecklist);
+    });
+    updateChecklist();
+  });
+
+  // 7. Article Share Copy-Link + Conversion Click Tracking
+  document.querySelectorAll('[data-copy-link]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var canonical = document.querySelector('link[rel="canonical"]');
+      var shareUrl = canonical ? canonical.getAttribute('href') : window.location.href;
+      var labelSpan = btn.querySelector('span');
+
+      var finishCopy = function () {
+        if (labelSpan) {
+          var original = labelSpan.textContent;
+          labelSpan.textContent = 'Link copiado!';
+          setTimeout(function () {
+            labelSpan.textContent = original;
+          }, 2200);
+        }
+        trackEvent('article_share', {
+          method: 'copy_link',
+          page_path: window.location.pathname,
+        });
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(finishCopy).catch(finishCopy);
+      } else {
+        var tempInput = document.createElement('input');
+        tempInput.value = shareUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+        } catch (_e) {}
+        document.body.removeChild(tempInput);
+        finishCopy();
+      }
+    });
+  });
+
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var isShare = link.hasAttribute('data-share-whatsapp');
+      var locationTag = 'cta';
+      if (isShare) {
+        locationTag = 'article_share';
+      } else if (link.classList.contains('whatsapp-float')) {
+        locationTag = 'floating_button';
+      } else if (link.classList.contains('site-header__cta')) {
+        locationTag = 'header';
+      } else if (link.closest('.area-card')) {
+        locationTag = 'area_card';
+      } else if (link.closest('.article-cta-box')) {
+        locationTag = 'article_cta';
+      } else if (link.closest('.sidebar-box')) {
+        locationTag = 'article_sidebar';
+      }
+
+      trackEvent(isShare ? 'article_share' : 'whatsapp_click', {
+        cta_location: locationTag,
+        cta_text: (link.textContent || '').trim().slice(0, 60),
+        page_path: window.location.pathname,
+      });
+    });
+  });
 })();
