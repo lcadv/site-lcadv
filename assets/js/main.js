@@ -233,19 +233,40 @@
     });
   }
 
-  // 5. Floating WhatsApp Button (Appear only after scrolling down a bit)
+  // 5. Floating WhatsApp Button (Appear after scroll, never overlap footer)
   var whatsappFloat = document.querySelector('.whatsapp-float');
+  var siteFooter = document.querySelector('.site-footer');
   if (whatsappFloat) {
-    var updateWhatsappVisibility = function () {
+    var updateWhatsappPosition = function () {
       var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
       if (scrollTop > 180) {
         whatsappFloat.classList.add('is-visible');
       } else {
         whatsappFloat.classList.remove('is-visible');
       }
+
+      if (siteFooter) {
+        var baseBottom = window.innerWidth >= 768 ? 28 : 16;
+        var footerRect = siteFooter.getBoundingClientRect();
+        var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        if (footerRect.top < viewportHeight) {
+          var footerVisibleHeight = viewportHeight - footerRect.top;
+          var dockedBottom = Math.max(baseBottom, footerVisibleHeight + 16);
+          var maxSafeBottom = Math.max(baseBottom, viewportHeight - 140);
+          if (dockedBottom > maxSafeBottom) {
+            whatsappFloat.classList.remove('is-visible');
+            whatsappFloat.style.bottom = '';
+          } else {
+            whatsappFloat.style.bottom = dockedBottom + 'px';
+          }
+        } else {
+          whatsappFloat.style.bottom = '';
+        }
+      }
     };
-    window.addEventListener('scroll', updateWhatsappVisibility, { passive: true });
-    updateWhatsappVisibility();
+    window.addEventListener('scroll', updateWhatsappPosition, { passive: true });
+    window.addEventListener('resize', updateWhatsappPosition, { passive: true });
+    updateWhatsappPosition();
   }
 
   // 6. Interactive Document Checklist (Strategic Articles)
@@ -360,6 +381,24 @@
         cta_location: locationTag,
         cta_text: (link.textContent || '').trim().slice(0, 60),
         page_path: window.location.pathname,
+      });
+    });
+  });
+
+  // 8. Responsive Blog Tables (Label injection for horizontal-scroll-free mobile cards)
+  document.querySelectorAll('.article-table').forEach(function (table) {
+    var headers = [];
+    table.querySelectorAll('thead th').forEach(function (th) {
+      headers.push((th.textContent || '').replace(/\s+/g, ' ').trim());
+    });
+    if (!headers.length) return;
+
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      var cells = row.querySelectorAll('td');
+      cells.forEach(function (cell, index) {
+        if (headers[index] && !cell.hasAttribute('data-label')) {
+          cell.setAttribute('data-label', headers[index]);
+        }
       });
     });
   });
