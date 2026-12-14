@@ -2,6 +2,13 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import type { GeneratedArticleData, PracticeArea } from './geminiArticleEngine';
+import {
+  commitFilesToGitHub,
+  getGitHubConfig,
+  getGitHubDefaultBranch,
+  getGitHubFileText,
+  githubFileExists,
+} from './githubPublisher';
 import { escapeHtml, resolveSafePathWithin, sanitizeSlug } from './security';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -10,6 +17,8 @@ const ROOT_DIR = path.resolve(__dirname, '../..');
 const BLOG_DIR = path.join(ROOT_DIR, 'blog');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const DIST_BLOG_DIR = path.join(DIST_DIR, 'blog');
+const IS_SERVERLESS =
+  process.env.VERCEL === '1' || Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);
 
 const AREA_IMAGE_MAP: Record<PracticeArea, { src: string; alt: string }> = {
   'Direito Bancário': {
@@ -665,16 +674,13 @@ ${relatedHtml}
 `;
 }
 
-function updateBlogArchiveHtml(
+function transformBlogArchiveHtml(
+  currentHtml: string,
   article: GeneratedArticleData,
   slug: string,
   dateInfo: { iso: string; display: string }
-): void {
-  const blogIndexPath = path.join(BLOG_DIR, 'index.html');
-  if (!fs.existsSync(blogIndexPath)) return;
-
-  let html = fs.readFileSync(blogIndexPath, 'utf8');
-  if (html.includes(`/blog/${slug}"`)) return;
+): string {
+  if (!currentHtml || currentHtml.includes(`/blog/${slug}"`)) return currentHtml;
 
   const media = AREA_IMAGE_MAP[article.category] || AREA_IMAGE_MAP['Direito do Consumidor'];
   const waEncoded = encodeURIComponent(article.cta.whatsappMessage);
@@ -726,114 +732,201 @@ function updateBlogArchiveHtml(
               </div>
             </article>\n\n`;
 
-  html = html.replace('<div class="blog-archive">\n', `<div class="blog-archive">\n${archiveCard}`);
-  fs.writeFileSync(blogIndexPath, html, 'utf8');
-
-  if (fs.existsSync(DIST_BLOG_DIR)) {
-    fs.writeFileSync(path.join(DIST_BLOG_DIR, 'index.html'), html, 'utf8');
-  }
+  return currentHtml.replace('<div class="blog-archive">\n', `<div class="blog-archive">\n${archiveCard}`);
 }
 
-function updateSitemapAndConfigs(slug: string, isoDate: string): void {
-  const sitemapPath = path.join(ROOT_DIR, 'sitemap.xml');
+function transformSitemapXml(currentSitemap: string, slug: string, isoDate: string): string {
   const locUrl = `https://lucascavalcante.adv.br/blog/${slug}`;
-
-  if (fs.existsSync(sitemapPath)) {
-    let sitemap = fs.readFileSync(sitemapPath, 'utf8');
-    if (!sitemap.includes(`<loc>${locUrl}</loc>`)) {
-      const entry = `  <url>
+  if (!currentSitemap || currentSitemap.includes(`<loc>${locUrl}</loc>`)) {
+    return currentSitemap;
+  }
+  const entry = `  <url>
     <loc>${locUrl}</loc>
     <lastmod>${isoDate}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 </urlset>`;
-      sitemap = sitemap.replace('</urlset>', entry);
-      fs.writeFileSync(sitemapPath, sitemap, 'utf8');
-      if (fs.existsSync(DIST_DIR)) {
-        fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemap, 'utf8');
+  return currentSitemap.replace('</urlset>', entry);
+}
+
+function transformVercelJson(currentVercel: string, slug: string): string {
+  if (!currentVercel) return currentVercel;
+  try {
+    const vercelCfg = JSON.parse(currentVercel) as {
+      redirects?: Array<{ source: string; destination: string; permanent: boolean }>;
+    };
+    if (Array.isArray(vercelCfg.redirects)) {
+      const exists = vercelCfg.redirects.some((r) => r.source === `/${slug}`);
+      if (!exists) {
+        vercelCfg.redirects.push({
+          source: `/${slug}`,
+          destination: `/blog/${slug}`,
+          permanent: true,
+        });
+        return JSON.stringify(vercelCfg, null, 2) + '\n';
       }
     }
+  } catch {
+    // Non-fatal config sync
   }
+  return currentVercel;
+}
 
-  const vercelPath = path.join(ROOT_DIR, 'vercel.json');
-  if (fs.existsSync(vercelPath)) {
-    try {
-      const vercelCfg = JSON.parse(fs.readFileSync(vercelPath, 'utf8')) as {
-        redirects?: Array<{ source: string; destination: string; permanent: boolean }>;
-      };
-      if (Array.isArray(vercelCfg.redirects)) {
-        const exists = vercelCfg.redirects.some((r) => r.source === `/${slug}`);
-        if (!exists) {
-          vercelCfg.redirects.push({
-            source: `/${slug}`,
-            destination: `/blog/${slug}`,
-            permanent: true,
-          });
-          fs.writeFileSync(vercelPath, JSON.stringify(vercelCfg, null, 2) + '\n', 'utf8');
-        }
-      }
-    } catch {
-      // Non-fatal config sync
-    }
-  }
+function transformViteConfig(currentVite: string, slug: string): string {
+  const relHtml = `blog/${slug}.html`;
+  if (!currentVite || currentVite.includes(relHtml)) return currentVite;
+  const key = `blog_${slug.replace(/-/g, '_').slice(0, 40)}`;
+  return currentVite.replace(
+    "blog_prazos: path.resolve(__dirname, 'blog/prazos-e-documentos-essenciais.html'),",
+    `blog_prazos: path.resolve(__dirname, 'blog/prazos-e-documentos-essenciais.html'),\n          ${key}: path.resolve(__dirname, '${relHtml}'),`
+  );
+}
 
-  const vitePath = path.join(ROOT_DIR, 'vite.config.ts');
-  if (fs.existsSync(vitePath)) {
-    let viteContent = fs.readFileSync(vitePath, 'utf8');
-    const relHtml = `blog/${slug}.html`;
-    if (!viteContent.includes(relHtml)) {
-      const key = `blog_${slug.replace(/-/g, '_').slice(0, 40)}`;
-      viteContent = viteContent.replace(
-        "blog_prazos: path.resolve(__dirname, 'blog/prazos-e-documentos-essenciais.html'),",
-        `blog_prazos: path.resolve(__dirname, 'blog/prazos-e-documentos-essenciais.html'),\n          ${key}: path.resolve(__dirname, '${relHtml}'),`
-      );
-      fs.writeFileSync(vitePath, viteContent, 'utf8');
-    }
+function readLocalFileOrEmpty(filePath: string): string {
+  try {
+    return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
+  } catch {
+    return '';
   }
 }
 
 export function getPublicBaseUrl(): string {
-  const appUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
-  if (appUrl && !appUrl.includes('MY_APP_URL')) {
-    return appUrl;
-  }
   const publicUrl = (process.env.PUBLIC_SITE_URL || '').trim().replace(/\/+$/, '');
   if (publicUrl) {
     return publicUrl;
   }
+  const appUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  if (appUrl && !appUrl.includes('MY_APP_URL')) {
+    return appUrl;
+  }
+  const vercelProd = (process.env.VERCEL_PROJECT_PRODUCTION_URL || '').trim().replace(/\/+$/, '');
+  if (vercelProd) {
+    return vercelProd.startsWith('http') ? vercelProd : `https://${vercelProd}`;
+  }
   return 'https://lucascavalcante.adv.br';
 }
 
-export function publishArticleToBlog(article: GeneratedArticleData): {
+export async function publishArticleToBlog(article: GeneratedArticleData): Promise<{
   slug: string;
   liveUrl: string;
   canonicalUrl: string;
   title: string;
   category: PracticeArea;
-} {
-  let baseSlug = sanitizeSlug(article.slug || article.title);
+  committedToGitHub: boolean;
+}> {
+  const githubCfg = getGitHubConfig();
+  if (IS_SERVERLESS && !githubCfg) {
+    throw new Error(
+      'Configure GITHUB_TOKEN e GITHUB_REPO nas variáveis de ambiente da Vercel para publicar novos artigos automaticamente no repositório.'
+    );
+  }
+
+  let githubBranch = 'main';
+  if (githubCfg) {
+    githubBranch = await getGitHubDefaultBranch(githubCfg);
+  }
+
+  const baseSlug = sanitizeSlug(article.slug || article.title);
   let slug = baseSlug;
   let counter = 2;
-  while (fs.existsSync(resolveSafePathWithin(BLOG_DIR, `${slug}.html`))) {
+  while (true) {
+    const localExists =
+      !IS_SERVERLESS && fs.existsSync(resolveSafePathWithin(BLOG_DIR, `${slug}.html`));
+    const remoteExists = githubCfg
+      ? await githubFileExists(githubCfg, githubBranch, `blog/${slug}.html`)
+      : false;
+    if (!localExists && !remoteExists) break;
     slug = sanitizeSlug(`${baseSlug}-${counter}`);
     counter += 1;
     if (counter > 20) break;
   }
 
   const dateInfo = formatPtBrDate(new Date());
-  const html = renderArticleHtml(article, slug, dateInfo);
+  const articleHtml = renderArticleHtml(article, slug, dateInfo);
 
-  const targetHtmlPath = resolveSafePathWithin(BLOG_DIR, `${slug}.html`);
-  fs.writeFileSync(targetHtmlPath, html, 'utf8');
+  const blogIndexPath = path.join(BLOG_DIR, 'index.html');
+  const sitemapPath = path.join(ROOT_DIR, 'sitemap.xml');
+  const vercelPath = path.join(ROOT_DIR, 'vercel.json');
+  const vitePath = path.join(ROOT_DIR, 'vite.config.ts');
 
-  if (fs.existsSync(DIST_BLOG_DIR)) {
-    const distTargetPath = resolveSafePathWithin(DIST_BLOG_DIR, `${slug}.html`);
-    fs.writeFileSync(distTargetPath, html, 'utf8');
+  const currentBlogIndex =
+    (githubCfg
+      ? await getGitHubFileText(githubCfg, githubBranch, 'blog/index.html')
+      : null) ?? readLocalFileOrEmpty(blogIndexPath);
+  const currentSitemap =
+    (githubCfg
+      ? await getGitHubFileText(githubCfg, githubBranch, 'sitemap.xml')
+      : null) ?? readLocalFileOrEmpty(sitemapPath);
+  const currentVercel =
+    (githubCfg
+      ? await getGitHubFileText(githubCfg, githubBranch, 'vercel.json')
+      : null) ?? readLocalFileOrEmpty(vercelPath);
+  const currentVite =
+    (githubCfg
+      ? await getGitHubFileText(githubCfg, githubBranch, 'vite.config.ts')
+      : null) ?? readLocalFileOrEmpty(vitePath);
+
+  const nextBlogIndex = transformBlogArchiveHtml(currentBlogIndex, article, slug, dateInfo);
+  const nextSitemap = transformSitemapXml(currentSitemap, slug, dateInfo.iso);
+  const nextVercel = transformVercelJson(currentVercel, slug);
+  const nextVite = transformViteConfig(currentVite, slug);
+
+  let committedToGitHub = false;
+  if (githubCfg) {
+    const filesToCommit: Array<{ path: string; content: string }> = [
+      { path: `blog/${slug}.html`, content: articleHtml },
+    ];
+    if (nextBlogIndex && nextBlogIndex !== currentBlogIndex) {
+      filesToCommit.push({ path: 'blog/index.html', content: nextBlogIndex });
+    }
+    if (nextSitemap && nextSitemap !== currentSitemap) {
+      filesToCommit.push({ path: 'sitemap.xml', content: nextSitemap });
+    }
+    if (nextVercel && nextVercel !== currentVercel) {
+      filesToCommit.push({ path: 'vercel.json', content: nextVercel });
+    }
+    if (nextVite && nextVite !== currentVite) {
+      filesToCommit.push({ path: 'vite.config.ts', content: nextVite });
+    }
+
+    await commitFilesToGitHub({
+      cfg: githubCfg,
+      branch: githubBranch,
+      message: `chore(blog): publicar artigo ${slug}`,
+      files: filesToCommit,
+    });
+    committedToGitHub = true;
   }
 
-  updateBlogArchiveHtml(article, slug, dateInfo);
-  updateSitemapAndConfigs(slug, dateInfo.iso);
+  if (!IS_SERVERLESS) {
+    const targetHtmlPath = resolveSafePathWithin(BLOG_DIR, `${slug}.html`);
+    fs.writeFileSync(targetHtmlPath, articleHtml, 'utf8');
+
+    if (fs.existsSync(DIST_BLOG_DIR)) {
+      const distTargetPath = resolveSafePathWithin(DIST_BLOG_DIR, `${slug}.html`);
+      fs.writeFileSync(distTargetPath, articleHtml, 'utf8');
+    }
+
+    if (nextBlogIndex && fs.existsSync(blogIndexPath)) {
+      fs.writeFileSync(blogIndexPath, nextBlogIndex, 'utf8');
+      if (fs.existsSync(DIST_BLOG_DIR)) {
+        fs.writeFileSync(path.join(DIST_BLOG_DIR, 'index.html'), nextBlogIndex, 'utf8');
+      }
+    }
+    if (nextSitemap && fs.existsSync(sitemapPath)) {
+      fs.writeFileSync(sitemapPath, nextSitemap, 'utf8');
+      if (fs.existsSync(DIST_DIR)) {
+        fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), nextSitemap, 'utf8');
+      }
+    }
+    if (nextVercel && fs.existsSync(vercelPath)) {
+      fs.writeFileSync(vercelPath, nextVercel, 'utf8');
+    }
+    if (nextVite && fs.existsSync(vitePath)) {
+      fs.writeFileSync(vitePath, nextVite, 'utf8');
+    }
+  }
 
   const canonicalUrl = `https://lucascavalcante.adv.br/blog/${slug}`;
   const liveUrl = `${getPublicBaseUrl()}/blog/${slug}`;
@@ -844,5 +937,6 @@ export function publishArticleToBlog(article: GeneratedArticleData): {
     canonicalUrl,
     title: article.title,
     category: article.category,
+    committedToGitHub,
   };
 }

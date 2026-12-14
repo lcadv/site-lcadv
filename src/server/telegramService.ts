@@ -224,7 +224,7 @@ export async function processTelegramUpdate(update: TelegramUpdate): Promise<voi
       sourceUrl: sourceUrl || undefined,
     });
 
-    const published = publishArticleToBlog(articleData);
+    const published = await publishArticleToBlog(articleData);
     recordPublishedArticle({
       slug: published.slug,
       title: published.title,

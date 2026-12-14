@@ -49,6 +49,8 @@ interface HistoryEntry {
 
 interface EditorialStatusResponse {
   adminEmail: string;
+  runtime?: 'vercel' | 'node';
+  githubConfigured?: boolean;
   telegram: {
     botConfigured: boolean;
     chatIdConfigured: boolean;
@@ -452,24 +454,33 @@ export default function App() {
                 {unauthorizedDomainHost && (
                   <div className="mt-1">
                     <p>
-                      <strong>Como resolver em 30 segundos:</strong>
+                      <strong>Como autorizar seu domínio na Vercel + Firebase:</strong>
                     </p>
                     <ul>
                       <li>
-                        <strong>Opção 1 (sem configurar nada):</strong> acesse <code>/automacao</code>{' '}
-                        pela URL do servidor do aplicativo (<code>...us-east5.run.app/automacao</code>),
-                        que já está autorizada.
-                      </li>
-                      <li>
-                        <strong>Opção 2 (domínio próprio):</strong> abra{' '}
+                        1. Abra{' '}
                         <a
                           href={`https://console.firebase.google.com/project/${FIREBASE_PROJECT_ID}/authentication/settings`}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <strong>Firebase Authentication · Domínios Autorizados</strong>
+                          <strong>Firebase Authentication → Domínios Autorizados</strong>
                         </a>{' '}
-                        e adicione <code>{unauthorizedDomainHost}</code>.
+                        e adicione <code>{unauthorizedDomainHost}</code> (e também{' '}
+                        <code>lucascavalcante.adv.br</code> /{' '}
+                        <code>www.lucascavalcante.adv.br</code>).
+                      </li>
+                      <li>
+                        2. No{' '}
+                        <a
+                          href={`https://console.cloud.google.com/apis/credentials?project=${FIREBASE_PROJECT_ID}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <strong>Google Cloud → Credenciais OAuth</strong>
+                        </a>
+                        , confirme que <code>https://{unauthorizedDomainHost}</code> está em{' '}
+                        <strong>Origens JavaScript autorizadas</strong>.
                       </li>
                     </ul>
                   </div>
@@ -622,6 +633,12 @@ export default function App() {
                 <span className="office-list__label">Chat ID Autorizado</span>
                 <span className="office-list__value">
                   {status?.telegram.chatIdConfigured ? 'Configurado' : 'Pendente nas Secrets'}
+                </span>
+              </div>
+              <div className="office-list__item">
+                <span className="office-list__label">Commit GitHub (Vercel)</span>
+                <span className="office-list__value">
+                  {status?.githubConfigured ? 'Ativo' : 'Pendente (GITHUB_TOKEN / GITHUB_REPO)'}
                 </span>
               </div>
               <div className="office-list__item">
