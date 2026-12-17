@@ -233,10 +233,18 @@
     });
   }
 
-  // 5. Floating WhatsApp Button (Appear after scroll, never overlap footer)
+  // 5. Floating WhatsApp Button (Appear after scroll, contextual label in #areas, never overlap footer)
   var whatsappFloat = document.querySelector('.whatsapp-float');
+  var whatsappFloatLabel = whatsappFloat ? whatsappFloat.querySelector('.whatsapp-float__label') : null;
   var siteFooter = document.querySelector('.site-footer');
+  var areasSection = document.getElementById('areas');
+  var areaCards = areasSection ? areasSection.querySelectorAll('[data-area-card]') : [];
+
   if (whatsappFloat) {
+    var defaultFloatHref = whatsappFloat.getAttribute('href') || '';
+    var defaultFloatLabel = whatsappFloatLabel ? whatsappFloatLabel.textContent : 'Fale comigo';
+    var defaultFloatAria = whatsappFloat.getAttribute('aria-label') || 'Fale comigo pelo WhatsApp';
+
     var updateWhatsappPosition = function () {
       var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
       if (scrollTop > 180) {
@@ -245,10 +253,56 @@
         whatsappFloat.classList.remove('is-visible');
       }
 
+      var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+
+      if (areasSection && whatsappFloatLabel) {
+        var areasRect = areasSection.getBoundingClientRect();
+        var inAreas = areasRect.top <= viewportHeight * 0.62 && areasRect.bottom >= viewportHeight * 0.25;
+
+        if (inAreas) {
+          if (whatsappFloatLabel.textContent !== 'Quero ajuda nessa área') {
+            whatsappFloatLabel.textContent = 'Quero ajuda nessa área';
+          }
+
+          var focalY = viewportHeight * 0.48;
+          var activeCard = null;
+          var bestDist = Infinity;
+
+          areaCards.forEach(function (card) {
+            var rect = card.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > viewportHeight) return;
+            var centerY = (rect.top + rect.bottom) / 2;
+            var dist = Math.abs(centerY - focalY);
+            if (dist < bestDist) {
+              bestDist = dist;
+              activeCard = card;
+            }
+          });
+
+          if (activeCard) {
+            var areaTitle = activeCard.getAttribute('data-area-title') || '';
+            var areaWa = activeCard.getAttribute('data-area-wa') || defaultFloatHref;
+            whatsappFloat.setAttribute('href', areaWa);
+            whatsappFloat.setAttribute(
+              'aria-label',
+              areaTitle ? 'Quero ajuda nessa área: ' + areaTitle : 'Quero ajuda nessa área'
+            );
+          } else {
+            whatsappFloat.setAttribute('href', defaultFloatHref);
+            whatsappFloat.setAttribute('aria-label', 'Quero ajuda nessa área pelo WhatsApp');
+          }
+        } else {
+          if (whatsappFloatLabel.textContent !== defaultFloatLabel) {
+            whatsappFloatLabel.textContent = defaultFloatLabel;
+          }
+          whatsappFloat.setAttribute('href', defaultFloatHref);
+          whatsappFloat.setAttribute('aria-label', defaultFloatAria);
+        }
+      }
+
       if (siteFooter) {
         var baseBottom = window.innerWidth >= 768 ? 28 : 16;
         var footerRect = siteFooter.getBoundingClientRect();
-        var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
         if (footerRect.top < viewportHeight) {
           var footerVisibleHeight = viewportHeight - footerRect.top;
           var dockedBottom = Math.max(baseBottom, footerVisibleHeight + 16);

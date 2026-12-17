@@ -11,10 +11,17 @@
     <link rel="canonical" href="https://lucascavalcante.adv.br/" />
 
     <!-- Favicon -->
+    <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64x64.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
 
     <!-- Open Graph -->
     <meta property="og:title" content="Lucas Cavalcante Advocacia | Excelência e Compromisso Jurídico" />
@@ -61,6 +68,7 @@
           {
             "@type": "LegalService",
             "name": "Lucas Cavalcante Advocacia",
+            "logo": "https://lucascavalcante.adv.br/favicon-512x512.png",
             "image": "https://lucascavalcante.adv.br/src/assets/images/hero_courthouse_architecture_1796746029858.jpg",
             "description": "Escritório de advocacia com atuação estratégica em Direito Bancário, Consumidor e Aeroportuário, Tributário, Imobiliário e Registral, Sucessório e Civil.",
             "url": "https://lucascavalcante.adv.br/",
@@ -128,6 +136,54 @@
                   "@type": "Answer",
                   "text": "Sim. Realizamos análise jurídica prévia de contratos bancários, empresariais e de compra e venda imobiliária (due diligence com análise de matrícula e certidões) antes da assinatura ou pagamento de sinal."
                 }
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Lucas Cavalcante Advocacia",
+            "alternateName": "Lucas Cavalcante Advogado",
+            "url": "https://lucascavalcante.adv.br/"
+          },
+          {
+            "@type": "ItemList",
+            "name": "Navegação Principal e Guias Prioritários",
+            "itemListElement": [
+              {
+                "@type": "SiteNavigationElement",
+                "position": 1,
+                "name": "Ajuda com Busca e Apreensão",
+                "url": "https://lucascavalcante.adv.br/blog/busca-e-apreensao-de-veiculo-financiado"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 2,
+                "name": "Inventário em Cartório e Judicial",
+                "url": "https://lucascavalcante.adv.br/blog/inventario-extrajudicial-em-cartorio-e-judicial"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 3,
+                "name": "Indenização por Atraso de Voo",
+                "url": "https://lucascavalcante.adv.br/blog/atraso-de-voo-superior-a-4-horas-indenizacao"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 4,
+                "name": "Transação Tributária e Redução de Dívidas",
+                "url": "https://lucascavalcante.adv.br/blog/transacao-tributaria-como-reduzir-dividas-da-empresa"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 5,
+                "name": "Regularização de Imóvel e Matrícula",
+                "url": "https://lucascavalcante.adv.br/blog/regularizacao-de-imovel-e-analise-de-matricula"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 6,
+                "name": "Blog Jurídico por Área",
+                "url": "https://lucascavalcante.adv.br/blog"
               }
             ]
           }
@@ -285,14 +341,24 @@
           </div>
 
           <div class="areas-grid">
-            <article class="area-card">
+            <article
+              class="area-card"
+              data-area-card
+              data-area-title="Direito Bancário"
+              data-area-wa="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Quero%20ajuda%20em%20Direito%20Banc%C3%A1rio."
+            >
               <div class="area-card__top">
-                <span class="area-card__index tabular-nums">01</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="2" y="6" width="20" height="12" />
-                  <line x1="2" y1="10" x2="22" y2="10" />
-                  <line x1="6" y1="14" x2="10" y2="14" />
-                </svg>
+                <span class="area-card__index-wrap">
+                  <span class="area-card__index tabular-nums">01</span>
+                  <span class="area-card__rule" aria-hidden="true"></span>
+                </span>
+                <span class="area-card__icon-box" aria-hidden="true">
+                  <svg class="icon-line" viewBox="0 0 24 24">
+                    <rect x="2" y="6" width="20" height="12" />
+                    <line x1="2" y1="10" x2="22" y2="10" />
+                    <line x1="6" y1="14" x2="10" y2="14" />
+                  </svg>
+                </span>
               </div>
               <h3>Direito Bancário</h3>
               <p class="area-card__desc">
@@ -300,24 +366,38 @@
                 apreensão de veículos, revisão de financiamentos e juros abusivos, cartão de crédito,
                 superendividamento e proteção contra bloqueios e execuções.
               </p>
+              <ul class="area-card__sublinks" aria-label="Guias de Direito Bancário">
+                <li>
+                  <a href="/blog/busca-e-apreensao-de-veiculo-financiado" class="area-card__sublink">
+                    <span>Ajuda com Busca e Apreensão</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="/blog/revisional-juros-financiamento-de-veiculo" class="area-card__sublink">
+                    <span>Revisão de Juros e Financiamento</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="/blog/suspensao-leilao-extrajudicial-de-imovel" class="area-card__sublink">
+                    <span>Suspensão de Leilão Extrajudicial</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
               <div class="area-card__actions">
                 <a
                   href="/blog?categoria=Direito+Banc%C3%A1rio"
-                  class="area-card__link area-card__link--muted"
-                >
-                  <span>Ver guias da área</span>
-                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="13 6 19 12 13 18" />
-                  </svg>
-                </a>
-                <a
-                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Banc%C3%A1rio."
-                  target="_blank"
-                  rel="noopener noreferrer"
                   class="area-card__link"
                 >
-                  <span>Consultar no WhatsApp</span>
+                  <span>Ver todos os guias da área</span>
                   <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="13 6 19 12 13 18" />
@@ -326,12 +406,22 @@
               </div>
             </article>
 
-            <article class="area-card">
+            <article
+              class="area-card"
+              data-area-card
+              data-area-title="Consumidor e Aeroportuário"
+              data-area-wa="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Quero%20ajuda%20em%20Direito%20do%20Consumidor%20ou%20Aeroportu%C3%A1rio."
+            >
               <div class="area-card__top">
-                <span class="area-card__index tabular-nums">02</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
-                </svg>
+                <span class="area-card__index-wrap">
+                  <span class="area-card__index tabular-nums">02</span>
+                  <span class="area-card__rule" aria-hidden="true"></span>
+                </span>
+                <span class="area-card__icon-box" aria-hidden="true">
+                  <svg class="icon-line" viewBox="0 0 24 24">
+                    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+                  </svg>
+                </span>
               </div>
               <h3>Consumidor e Aeroportuário</h3>
               <p class="area-card__desc">
@@ -339,24 +429,38 @@
                 voos, extravio de bagagem, overbooking, perda de compromissos, cobranças indevidas e
                 indenizações por danos materiais e morais.
               </p>
+              <ul class="area-card__sublinks" aria-label="Guias de Direito Aéreo e Consumidor">
+                <li>
+                  <a href="/blog/atraso-de-voo-superior-a-4-horas-indenizacao" class="area-card__sublink">
+                    <span>Indenização Atraso de Voo</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="/blog/cancelamento-de-voo-direitos-e-indenizacao" class="area-card__sublink">
+                    <span>Cancelamento de Voo e Direitos</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="/blog/extravio-de-bagagem-parcial-e-total" class="area-card__sublink">
+                    <span>Extravio de Bagagem e Reembolso</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
               <div class="area-card__actions">
                 <a
                   href="/blog?categoria=Direito+A%C3%A9reo"
-                  class="area-card__link area-card__link--muted"
-                >
-                  <span>Ver guias da área</span>
-                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="13 6 19 12 13 18" />
-                  </svg>
-                </a>
-                <a
-                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20do%20Consumidor%20ou%20Aeroportu%C3%A1rio."
-                  target="_blank"
-                  rel="noopener noreferrer"
                   class="area-card__link"
                 >
-                  <span>Consultar no WhatsApp</span>
+                  <span>Ver todos os guias da área</span>
                   <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="13 6 19 12 13 18" />
@@ -365,13 +469,23 @@
               </div>
             </article>
 
-            <article class="area-card">
+            <article
+              class="area-card"
+              data-area-card
+              data-area-title="Direito Tributário"
+              data-area-wa="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Quero%20ajuda%20em%20Direito%20Tribut%C3%A1rio."
+            >
               <div class="area-card__top">
-                <span class="area-card__index tabular-nums">03</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="12" y1="3" x2="12" y2="21" />
-                  <path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                </svg>
+                <span class="area-card__index-wrap">
+                  <span class="area-card__index tabular-nums">03</span>
+                  <span class="area-card__rule" aria-hidden="true"></span>
+                </span>
+                <span class="area-card__icon-box" aria-hidden="true">
+                  <svg class="icon-line" viewBox="0 0 24 24">
+                    <line x1="12" y1="3" x2="12" y2="21" />
+                    <path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </span>
               </div>
               <h3>Direito Tributário</h3>
               <p class="area-card__desc">
@@ -379,24 +493,38 @@
                 parcelamentos vantajosos e negociação de débitos para reduzir encargos e preservar a
                 continuidade financeira de empresas e sócios.
               </p>
+              <ul class="area-card__sublinks" aria-label="Guias de Direito Tributário">
+                <li>
+                  <a href="/blog/transacao-tributaria-como-reduzir-dividas-da-empresa" class="area-card__sublink">
+                    <span>Transação Tributária e Descontos</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="/blog/execucao-fiscal-como-defender-o-patrimonio-da-empresa" class="area-card__sublink">
+                    <span>Defesa em Execução Fiscal</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="/blog/prescricao-tributaria-e-nulidade-de-divida-ativa" class="area-card__sublink">
+                    <span>Prescrição Tributária e Dívida Ativa</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
               <div class="area-card__actions">
                 <a
                   href="/blog?categoria=Direito+Tribut%C3%A1rio"
-                  class="area-card__link area-card__link--muted"
-                >
-                  <span>Ver guias da área</span>
-                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="13 6 19 12 13 18" />
-                  </svg>
-                </a>
-                <a
-                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Tribut%C3%A1rio."
-                  target="_blank"
-                  rel="noopener noreferrer"
                   class="area-card__link"
                 >
-                  <span>Consultar no WhatsApp</span>
+                  <span>Ver todos os guias da área</span>
                   <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="13 6 19 12 13 18" />
@@ -405,13 +533,23 @@
               </div>
             </article>
 
-            <article class="area-card">
+            <article
+              class="area-card"
+              data-area-card
+              data-area-title="Imobiliário e Registral"
+              data-area-wa="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Quero%20ajuda%20em%20Direito%20Imobili%C3%A1rio%20e%20Registral."
+            >
               <div class="area-card__top">
-                <span class="area-card__index tabular-nums">04</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <polygon points="12 3 3 9 3 21 21 21 21 9 12 3" />
-                  <rect x="9" y="13" width="6" height="8" />
-                </svg>
+                <span class="area-card__index-wrap">
+                  <span class="area-card__index tabular-nums">04</span>
+                  <span class="area-card__rule" aria-hidden="true"></span>
+                </span>
+                <span class="area-card__icon-box" aria-hidden="true">
+                  <svg class="icon-line" viewBox="0 0 24 24">
+                    <polygon points="12 3 3 9 3 21 21 21 21 9 12 3" />
+                    <rect x="9" y="13" width="6" height="8" />
+                  </svg>
+                </span>
               </div>
               <h3>Imobiliário e Registral</h3>
               <p class="area-card__desc">
@@ -419,24 +557,30 @@
                 em cartório, análise de matrícula, transferência segura da propriedade e solução de
                 entraves registrais com segurança jurídica.
               </p>
+              <ul class="area-card__sublinks" aria-label="Guias de Direito Imobiliário">
+                <li>
+                  <a href="/blog/regularizacao-de-imovel-e-analise-de-matricula" class="area-card__sublink">
+                    <span>Regularização de Imóvel e Matrícula</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="/blog/adjudicacao-compulsoria-extrajudicial-e-judicial" class="area-card__sublink">
+                    <span>Adjudicação Compulsória em Cartório</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
               <div class="area-card__actions">
                 <a
                   href="/blog?categoria=Direito+Imobili%C3%A1rio"
-                  class="area-card__link area-card__link--muted"
-                >
-                  <span>Ver guias da área</span>
-                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="13 6 19 12 13 18" />
-                  </svg>
-                </a>
-                <a
-                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Imobili%C3%A1rio%20e%20Registral."
-                  target="_blank"
-                  rel="noopener noreferrer"
                   class="area-card__link"
                 >
-                  <span>Consultar no WhatsApp</span>
+                  <span>Ver todos os guias da área</span>
                   <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="13 6 19 12 13 18" />
@@ -445,14 +589,24 @@
               </div>
             </article>
 
-            <article class="area-card">
+            <article
+              class="area-card"
+              data-area-card
+              data-area-title="Direito Sucessório"
+              data-area-wa="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Quero%20ajuda%20em%20Invent%C3%A1rio%20ou%20Direito%20Sucess%C3%B3rio."
+            >
               <div class="area-card__top">
-                <span class="area-card__index tabular-nums">05</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3L4 7v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V7l-8-4z" />
-                  <line x1="12" y1="8" x2="12" y2="16" />
-                  <line x1="8" y1="12" x2="16" y2="12" />
-                </svg>
+                <span class="area-card__index-wrap">
+                  <span class="area-card__index tabular-nums">05</span>
+                  <span class="area-card__rule" aria-hidden="true"></span>
+                </span>
+                <span class="area-card__icon-box" aria-hidden="true">
+                  <svg class="icon-line" viewBox="0 0 24 24">
+                    <path d="M12 3L4 7v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V7l-8-4z" />
+                    <line x1="12" y1="8" x2="12" y2="16" />
+                    <line x1="8" y1="12" x2="16" y2="12" />
+                  </svg>
+                </span>
               </div>
               <h3>Direito Sucessório</h3>
               <p class="area-card__desc">
@@ -460,24 +614,30 @@
                 partilha equilibrada de bens, prevenção de conflitos familiares e regularização do
                 patrimônio deixado aos herdeiros.
               </p>
+              <ul class="area-card__sublinks" aria-label="Guias de Direito Sucessório">
+                <li>
+                  <a href="/blog/inventario-extrajudicial-em-cartorio-e-judicial" class="area-card__sublink">
+                    <span>Inventário em Cartório e Judicial</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="/blog/partilha-de-bens-e-planejamento-sucessorio" class="area-card__sublink">
+                    <span>Partilha de Bens e Planejamento</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
               <div class="area-card__actions">
                 <a
                   href="/blog?categoria=Direito+Sucess%C3%B3rio"
-                  class="area-card__link area-card__link--muted"
-                >
-                  <span>Ver guias da área</span>
-                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="13 6 19 12 13 18" />
-                  </svg>
-                </a>
-                <a
-                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20Invent%C3%A1rio%20ou%20Direito%20Sucess%C3%B3rio."
-                  target="_blank"
-                  rel="noopener noreferrer"
                   class="area-card__link"
                 >
-                  <span>Consultar no WhatsApp</span>
+                  <span>Ver todos os guias da área</span>
                   <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="13 6 19 12 13 18" />
@@ -486,15 +646,25 @@
               </div>
             </article>
 
-            <article class="area-card">
+            <article
+              class="area-card"
+              data-area-card
+              data-area-title="Direito Civil e Contratos"
+              data-area-wa="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Quero%20ajuda%20em%20Direito%20Civil%20ou%20An%C3%A1lise%20de%20Contratos."
+            >
               <div class="area-card__top">
-                <span class="area-card__index tabular-nums">06</span>
-                <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14 3H6v18h12V7l-4-4z" />
-                  <polyline points="14 3 14 7 18 7" />
-                  <line x1="9" y1="12" x2="15" y2="12" />
-                  <line x1="9" y1="16" x2="15" y2="16" />
-                </svg>
+                <span class="area-card__index-wrap">
+                  <span class="area-card__index tabular-nums">06</span>
+                  <span class="area-card__rule" aria-hidden="true"></span>
+                </span>
+                <span class="area-card__icon-box" aria-hidden="true">
+                  <svg class="icon-line" viewBox="0 0 24 24">
+                    <path d="M14 3H6v18h12V7l-4-4z" />
+                    <polyline points="14 3 14 7 18 7" />
+                    <line x1="9" y1="12" x2="15" y2="12" />
+                    <line x1="9" y1="16" x2="15" y2="16" />
+                  </svg>
+                </span>
               </div>
               <h3>Direito Civil e Contratos</h3>
               <p class="area-card__desc">
@@ -502,24 +672,30 @@
                 responsabilidade civil e atuação preventiva para blindar negócios e evitar litígios
                 onerosos no futuro.
               </p>
+              <ul class="area-card__sublinks" aria-label="Guias de Contratos e Processo">
+                <li>
+                  <a href="/blog/como-funciona-analise-de-contratos" class="area-card__sublink">
+                    <span>Análise e Revisão de Contratos</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="/blog/prazos-e-documentos-essenciais" class="area-card__sublink">
+                    <span>Prazos e Documentos Essenciais</span>
+                    <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="9 6 15 12 9 18" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
               <div class="area-card__actions">
                 <a
                   href="/blog?categoria=Contratos+e+Banc%C3%A1rio"
-                  class="area-card__link area-card__link--muted"
-                >
-                  <span>Ver guias da área</span>
-                  <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="13 6 19 12 13 18" />
-                  </svg>
-                </a>
-                <a
-                  href="https://wa.me/5583981468626?text=Ol%C3%A1%2C%20Dr.%20Lucas%20Cavalcante.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20em%20Direito%20Civil%20ou%20An%C3%A1lise%20de%20Contratos."
-                  target="_blank"
-                  rel="noopener noreferrer"
                   class="area-card__link"
                 >
-                  <span>Consultar no WhatsApp</span>
+                  <span>Ver todos os guias da área</span>
                   <svg class="icon-line" viewBox="0 0 24 24" aria-hidden="true">
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="13 6 19 12 13 18" />
@@ -2016,46 +2192,46 @@
           </div>
 
           <div>
-            <h2 class="footer-title">Artigos por Área</h2>
+            <h2 class="footer-title">Guias em Destaque</h2>
             <ul class="footer-links">
               <li>
-                <a href="/blog?categoria=Direito+Imobili%C3%A1rio">
-                  Direito Imobiliário
+                <a href="/blog/busca-e-apreensao-de-veiculo-financiado">
+                  Ajuda com Busca e Apreensão
                 </a>
               </li>
               <li>
-                <a href="/blog?categoria=Direito+Sucess%C3%B3rio">
-                  Direito Sucessório
+                <a href="/blog/inventario-extrajudicial-em-cartorio-e-judicial">
+                  Inventário em Cartório e Judicial
                 </a>
               </li>
               <li>
-                <a href="/blog?categoria=Direito+Tribut%C3%A1rio">
-                  Direito Tributário
+                <a href="/blog/atraso-de-voo-superior-a-4-horas-indenizacao">
+                  Indenização Atraso de Voo
                 </a>
               </li>
               <li>
-                <a href="/blog?categoria=Direito+Banc%C3%A1rio">
-                  Direito Bancário
+                <a href="/blog/cancelamento-de-voo-direitos-e-indenizacao">
+                  Cancelamento de Voo e Direitos
                 </a>
               </li>
               <li>
-                <a href="/blog?categoria=Direito+A%C3%A9reo">
-                  Direito Aéreo
+                <a href="/blog/transacao-tributaria-como-reduzir-dividas-da-empresa">
+                  Transação Tributária
                 </a>
               </li>
               <li>
-                <a href="/blog?categoria=Direito+do+Consumidor">
-                  Direito do Consumidor
+                <a href="/blog/suspensao-leilao-extrajudicial-de-imovel">
+                  Suspensão de Leilão de Imóvel
                 </a>
               </li>
               <li>
-                <a href="/blog?categoria=Contratos+e+Banc%C3%A1rio">
-                  Contratos e Bancário
+                <a href="/blog/regularizacao-de-imovel-e-analise-de-matricula">
+                  Regularização de Imóvel
                 </a>
               </li>
               <li>
-                <a href="/blog?categoria=Orienta%C3%A7%C3%A3o+Processual">
-                  Orientação Processual
+                <a href="/blog/como-funciona-analise-de-contratos">
+                  Análise de Contratos
                 </a>
               </li>
             </ul>
